@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="en" class="transition-colors duration-300">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Niti-Darpana Municipal Corporation | Production Edition</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Leaflet JS Map CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        blushCanvas: '#fff1f2',
+                        blushCardBg: '#fdf2f8',
+                        blushBorder: '#fbcfe8',
+                        hotPink: '#db2777',
+                        sunsetRose: '#e11d48',
+                        deepPlum: '#701a75',
+                        darkText: '#831843'
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .animated-section-banner {
+            position: relative;
+            background: linear-gradient(-45deg, #fce7f3, #ffd1e8, #fbcfe8, #f43f5e, #db2777, #f472b6);
+            background-size: 300% 300%;
+            animation: gradientBannerFlow 8s ease infinite;
+        }
+
+        html.dark .animated-section-banner {
+            background: linear-gradient(-45deg, #200517, #4a0426, #701a75, #831843, #2a081a);
+            background-size: 300% 300%;
+            animation: gradientBannerFlow 8s ease infinite;
+        }
+
+        @keyframes gradientBannerFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .floating-orb-1 {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(236,72,153,0.35) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            animation: orbFloat 10s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+
+        .floating-orb-2 {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(244,63,94,0.3) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            animation: orbFloat 14s ease-in-out infinite alternate-reverse;
+            pointer-events: none;
+        }
+
+        @keyframes orbFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(120px, 50px) scale(1.2); }
+        }
+
+        .text-shine-pink {
+            background: linear-gradient(135deg, #be185d 0%, #db2777 35%, #e11d48 70%, #701a75 100%);
+            background-size: 250% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shineGradient 4s linear infinite;
+        }
+
+        .text-shine-light {
+            background: linear-gradient(135deg, #ffffff 0%, #fbcfe8 40%, #f43f5e 70%, #ffffff 100%);
+            background-size: 250% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shineGradient 5s linear infinite;
+        }
+
+        @keyframes shineGradient {
+            to { background-position: 250% center; }
+        }
+
+        .shining-card {
+            background: rgba(253, 242, 248, 0.95);
+            backdrop-filter: blur(16px);
+            border: 2px solid rgba(244, 114, 182, 0.4);
+            box-shadow: 0 10px 25px -5px rgba(219, 39, 119, 0.15);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .shining-card:hover {
+            border-color: rgba(225, 29, 72, 0.8);
+            box-shadow: 0 15px 35px -5px rgba(225, 29, 72, 0.3), 0 0 20px rgba(244, 114, 182, 0.25);
+            transform: translateY(-5px);
+        }
+
+        html.dark .shining-card {
+            background: rgba(112, 26, 117, 0.85);
+            border-color: rgba(244, 114, 182, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn-gradient-pink {
+            background: linear-gradient(135deg, #db2777 0%, #e11d48 50%, #9d174d 100%);
+            box-shadow: 0 4px 20px rgba(219, 39, 119, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-gradient-pink:hover {
+            box-shadow: 0 6px 28px rgba(225, 29, 72, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .pulse-dot {
+            box-shadow: 0 0 0 0 rgba(219, 39, 119, 0.7);
+            animation: pulse-pink 2s infinite;
+        }
+
+        @keyframes pulse-pink {
+            0% { box-shadow: 0 0 0 0 rgba(219, 39, 119, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(219, 39, 119, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(219, 39, 119, 0); }
+        }
+
+        .compass-ring-element {
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+    </style>
+</head>
+<body class="animated-banner-bg text-pink-950 dark:text-pink-100 font-sans antialiased selection:bg-pink-300 selection:text-pink-950 transition-colors duration-300">
+
+    <!-- Top Utility Bar -->
+    <div class="bg-gradient-to-r from-pink-700 via-rose-700 to-pink-900 text-white text-xs py-2.5 px-4 md:px-12 flex justify-between items-center shadow-md relative z-20">
+        <div class="flex items-center space-x-6">
+            <a href="tel:8208010392" class="flex items-center gap-1.5 hover:text-pink-200 transition font-semibold">
+                <i class="fa-solid fa-phone text-pink-300"></i> +91 8208010392
+            </a>
+            <a href="mailto:Nitidarpana2026@gmail.com" class="flex items-center gap-1.5 hover:text-pink-200 transition font-semibold">
+                <i class="fa-solid fa-envelope text-pink-300"></i> Nitidarpana2026@gmail.com
+            </a>
+        </div>
+
+        <div class="hidden md:flex items-center space-x-4 text-pink-100 font-medium">
+            <a href="#servicesSection" onclick="event.preventDefault(); skipToMainContent();" class="hover:text-white transition cursor-pointer" data-i18n="skipToContent">Skip to Content</a>
+            <span class="text-pink-300">|</span>
+            <a href="#" onclick="event.preventDefault(); openAccessibilityModal();" class="hover:text-white transition cursor-pointer" data-i18n="screenReader">Screen Reader Access</a>
+            <span class="text-pink-300">|</span>
+            <select id="languageSelect" onchange="changeLanguage(this.value)" class="bg-white/20 backdrop-blur text-white border border-white/40 rounded-lg px-2.5 py-1 focus:outline-none focus:ring-2 focus:ring-pink-300 cursor-pointer text-xs font-bold shadow-sm">
+                <option value="en" class="text-slate-900">English</option>
+                <option value="hi" class="text-slate-900">हिंदी (Hindi)</option>
+                <option value="gu" class="text-slate-900">ગુજરાતી (Gujarati)</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="bg-white/95 dark:bg-[#3b0a22]/95 backdrop-blur-md border-b border-pink-200 dark:border-pink-900 shadow-sm sticky top-0 z-50 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 py-3.5 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center space-x-3.5 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-pink-500 via-rose-500 to-pink-700 text-white flex items-center justify-center font-black text-xl tracking-wider shadow-lg shadow-pink-500/30 ring-2 ring-pink-300">
+                    SC
+                </div>
+                <div>
+                    <h1 class="text-lg md:text-xl font-heading font-black text-shine-pink leading-tight">
+                        Niti-Darpana (नीतिदर्पण)
+                    </h1>
+                    <p class="text-xs text-pink-900 dark:text-pink-300 font-bold tracking-wide" data-i18n="municipalCorp">Municipal Corporation</p>
+                    <p class="text-[10px] text-rose-600 dark:text-rose-400 font-extrabold uppercase tracking-wider" data-i18n="officialGov">Official Government Portal</p>
+                </div>
+            </div>
+
+            <!-- SEARCH BAR WITH CUSTOM DROPDOWN -->
+            <div class="flex items-center space-x-4 relative">
+                <form onsubmit="handleSearchSubmit(event)" class="relative hidden lg:block w-80">
+                    <input id="globalSearchInput" autocomplete="off" onfocus="showCustomDropdown()" oninput="filterSearchSuggestions()" type="text" data-i18n-placeholder="searchPlaceholder" placeholder="Search services, information..." class="w-full bg-pink-50/90 dark:bg-pink-950/60 dark:text-white border border-pink-300 dark:border-pink-800 text-sm py-2 px-4 pr-10 rounded-full focus:outline-none focus:ring-2 focus:ring-pink-500 transition shadow-inner font-semibold">
+                    
+                    <button type="submit" class="absolute right-3 top-2.5 text-pink-600 hover:text-pink-800">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+
+                    <!-- CUSTOM DROPDOWN -->
+                    <div id="customSearchDropdown" class="hidden absolute left-0 top-full mt-2 w-full bg-pink-50/95 dark:bg-[#3b0a22]/95 backdrop-blur-xl border-2 border-pink-300 dark:border-pink-800 rounded-2xl shadow-2xl overflow-hidden z-[200] max-h-80 overflow-y-auto transition-all duration-300">
+                        <div class="p-2 border-b border-pink-200 dark:border-pink-800 text-[10px] font-black uppercase text-pink-600 dark:text-pink-400 tracking-wider flex justify-between items-center">
+                            <span>✨ Quick Suggestions</span>
+                            <span class="text-[9px] text-pink-400">Click to search</span>
+                        </div>
+                        <div id="searchSuggestionItems" class="py-1"></div>
+                    </div>
+                </form>
+
+                <button id="themeToggleBtn" onclick="toggleDarkMode()" class="flex items-center gap-2 bg-pink-100 dark:bg-pink-950 text-pink-900 dark:text-pink-100 text-xs px-3.5 py-2 rounded-full font-bold transition border border-pink-300 dark:border-pink-800 shadow-sm cursor-pointer hover:border-pink-500">
+                    <i id="themeIcon" class="fa-solid fa-moon text-pink-600 text-sm"></i>
+                    <span id="themeText" data-i18n="dark">Dark</span>
+                </button>
+
+                <button id="userAuthBtn" onclick="openLoginModal()" class="btn-gradient-pink text-white text-sm font-extrabold px-6 py-2.5 rounded-lg transition tracking-wide flex items-center gap-2">
+                    <i class="fa-solid fa-right-to-bracket text-xs"></i> <span id="authBtnLabel" data-i18n="login">Login</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="border-t border-pink-100 dark:border-pink-900 bg-white/80 dark:bg-[#3b0a22] relative z-40">
+            <div class="max-w-7xl mx-auto px-4 md:px-8">
+                <ul class="flex space-x-8 text-sm font-extrabold text-pink-950 dark:text-pink-100 py-3 items-center">
+                    <li><a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'});" class="text-pink-600 dark:text-pink-300 border-b-2 border-pink-500 pb-1 flex items-center gap-1.5"><i class="fa-solid fa-house text-xs"></i> <span data-i18n="navHome">Home</span></a></li>
+                    <li><a href="#" onclick="openAboutCityModal();" class="hover:text-pink-600 transition" data-i18n="navAbout">About City</a></li>
+                    <li><a href="https://udd.gujarat.gov.in/" target="_blank" class="hover:text-pink-600 transition" data-i18n="navCorp">Corporation</a></li>
+                    
+                    <!-- MUNICIPALITIES DROPDOWN -->
+                    <li class="relative group cursor-pointer">
+                        <div class="flex items-center gap-1 hover:text-pink-600 transition py-1">
+                            <span data-i18n="navMunicipalities">Municipalities</span>
+                            <i class="fa-solid fa-caret-down text-xs transition-transform group-hover:rotate-180"></i>
+                        </div>
+                        <div class="absolute left-0 top-full hidden group-hover:block w-60 bg-white dark:bg-[#3b0a22] border-2 border-pink-400 dark:border-pink-800 rounded-2xl shadow-2xl py-2 z-[100] mt-1">
+                            <a href="#" onclick="event.preventDefault(); openMunicipalitiesModal();" class="block px-4 py-3 text-xs font-extrabold text-pink-950 dark:text-pink-100 hover:bg-pink-100 dark:hover:bg-pink-900/80 transition flex items-center gap-2.5">
+                                <i class="fa-solid fa-city text-pink-600 text-sm"></i> <span data-i18n="listMunicipalities">List Of Municipalities</span>
+                            </a>
+                        </div>
+                    </li>
+
+                    <li><a href="#servicesSection" onclick="scrollToSection('servicesSection')" class="hover:text-pink-600 transition" data-i18n="navServices">Citizen Services</a></li>
+                    <li><a href="#" onclick="openTendersModal();" class="hover:text-pink-600 transition" data-i18n="navTenders">Tenders</a></li>
+                    <li><a href="#" onclick="openNoticesModal();" class="hover:text-pink-600 transition" data-i18n="navNotices">Notices</a></li>
+                    <li><a href="https://rtionline.gujarat.gov.in/" target="_blank" class="hover:text-pink-600 transition" data-i18n="navRti">RTI</a></li>
+                    <li><a href="#footerSection" onclick="scrollToSection('footerSection')" class="hover:text-pink-600 transition" data-i18n="navContact">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Ticker Bar -->
+    <div class="bg-gradient-to-r from-pink-950 via-rose-950 to-pink-950 text-white text-xs py-2 px-4 md:px-12 flex items-center gap-4 border-y border-pink-500/30 relative z-10">
+        <span class="bg-gradient-to-r from-pink-500 to-rose-500 text-white font-black uppercase px-2.5 py-0.5 rounded-full text-[10px] tracking-wider flex items-center gap-1 shadow">
+            <span class="w-2 h-2 rounded-full bg-white pulse-dot"></span> <span data-i18n="tickerBadge">Updates</span>
+        </span>
+        <div class="overflow-hidden whitespace-nowrap text-pink-100 font-semibold text-xs">
+            <span class="inline-block animate-marquee" data-i18n="tickerContent">
+                🌾 Subsidized Solar Pump Scheme Applications Open until Month End  •  🏆 Niti-Darpana Wins Digital E-Governance Award 2026
+            </span>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="homeHero" class="relative bg-cover bg-center py-24 md:py-32 px-4 overflow-hidden border-b border-pink-300/40" style="background-image: linear-gradient(135deg, rgba(74, 4, 38, 0.92), rgba(157, 23, 77, 0.8), rgba(244, 63, 94, 0.4)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');">
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="max-w-2xl">
+                <span class="inline-block bg-white/20 backdrop-blur border border-pink-300/50 text-pink-100 text-xs font-black px-4 py-1.5 rounded-full mb-4 shadow-lg" data-i18n="heroBadge">
+                    ✨ Sustainable Urban & Rural Governance
+                </span>
+                <h1 class="text-3xl md:text-5xl lg:text-6xl font-heading font-black text-shine-light leading-tight mb-5" data-i18n="heroTitle">
+                    Empowering Agriculture.<br>Building Rural Futures.
+                </h1>
+                <p class="text-pink-100 text-sm md:text-base font-semibold mb-8 leading-relaxed max-w-xl" data-i18n="heroSub">
+                    Niti Darpana drives sustainable agriculture and rural development through technology, innovation, and citizen partnership.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#" onclick="event.preventDefault(); handleMapClick();" class="btn-gradient-pink text-white font-extrabold px-7 py-3.5 rounded-xl flex items-center gap-2.5 transition text-sm">
+                        <i class="fa-solid fa-map-location-dot"></i> <span data-i18n="exploreMap">Explore Vegetation Map</span>
+                    </a>
+                    <a href="#servicesSection" onclick="scrollToSection('servicesSection')" class="bg-white/20 hover:bg-white/30 text-white font-extrabold px-7 py-3.5 rounded-xl flex items-center gap-2.5 shadow-md border border-white/40 transition text-sm backdrop-blur-md">
+                        <i class="fa-solid fa-hands-holding-child text-pink-200"></i> <span data-i18n="citizenServicesBtn">Citizen Services</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATISTICAL METRICS BANNER -->
+    <div class="animated-section-banner relative py-8 overflow-hidden">
+        <div class="floating-orb-1 top-0 left-10"></div>
+        <div class="floating-orb-2 bottom-0 right-10"></div>
+        
+        <section class="max-w-6xl mx-auto relative z-20 px-4">
+            <div class="shining-card rounded-2xl p-6 md:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center border border-pink-300 dark:border-pink-800 shadow-2xl">
+                <div class="border-r border-pink-200 dark:border-pink-900 last:border-0">
+                    <div class="text-pink-600 dark:text-pink-400 text-3xl mb-2"><i class="fa-solid fa-users"></i></div>
+                    <div class="text-3xl md:text-4xl font-heading font-black text-pink-950 dark:text-white">2.5M+</div>
+                    <div class="text-xs font-extrabold text-rose-800 dark:text-pink-300 mt-1 uppercase tracking-wider" data-i18n="statPopulation">Population Served</div>
+                </div>
+                <div class="border-r border-pink-200 dark:border-pink-900 last:border-0">
+                    <div class="text-rose-600 dark:text-rose-400 text-3xl mb-2"><i class="fa-solid fa-leaf"></i></div>
+                    <div class="text-3xl md:text-4xl font-heading font-black text-pink-950 dark:text-white">150+</div>
+                    <div class="text-xs font-extrabold text-rose-800 dark:text-pink-300 mt-1 uppercase tracking-wider" data-i18n="statWards">Wards Covered</div>
+                </div>
+                <div class="border-r border-pink-200 dark:border-pink-900 last:border-0">
+                    <div class="text-emerald-600 dark:text-emerald-400 text-3xl mb-2"><i class="fa-solid fa-seedling"></i></div>
+                    <div class="text-3xl md:text-4xl font-heading font-black text-pink-950 dark:text-white">500+</div>
+                    <div class="text-xs font-extrabold text-rose-800 dark:text-pink-300 mt-1 uppercase tracking-wider" data-i18n="statServices">Digital Services</div>
+                </div>
+                <div>
+                    <div class="text-amber-500 text-3xl mb-2"><i class="fa-solid fa-thumbs-up"></i></div>
+                    <div class="text-3xl md:text-4xl font-heading font-black text-pink-950 dark:text-white">98%</div>
+                    <div class="text-xs font-extrabold text-rose-800 dark:text-pink-300 mt-1 uppercase tracking-wider" data-i18n="statSatisfaction">Citizen Satisfaction</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- OPEN VEGETATION MONITORING MAP SECTION -->
+    <section class="max-w-7xl mx-auto px-4 my-12">
+        <div class="relative rounded-3xl overflow-hidden shadow-2xl bg-cover bg-center h-72 md:h-96 flex items-center p-8 md:p-14 text-white border border-pink-400/40" style="background-image: linear-gradient(to right, rgba(74, 4, 38, 0.95), rgba(157, 23, 77, 0.7)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');">
+            <div class="absolute inset-0 pointer-events-none">
+                <div class="absolute top-1/4 right-1/4 text-pink-300 text-3xl animate-bounce"><i class="fa-solid fa-location-dot"></i></div>
+                <div class="absolute bottom-1/3 right-1/3 text-rose-300 text-2xl"><i class="fa-solid fa-location-dot"></i></div>
+                <div class="absolute top-1/3 right-1/2 text-amber-300 text-2xl"><i class="fa-solid fa-location-dot"></i></div>
+            </div>
+            
+            <div class="max-w-xl z-10">
+                <span class="text-xs uppercase tracking-widest font-black text-pink-200 bg-pink-950/80 px-3.5 py-1 rounded-full border border-pink-400/40 inline-block mb-3" data-i18n="mapPortalBadge">✨ Smart Monitoring Portal</span>
+                <h2 class="text-3xl md:text-4xl font-heading font-black text-white mb-3 leading-tight" data-i18n="mapPortalTitle">
+                    Open Vegetation<br>Monitoring Map
+                </h2>
+                <p class="text-xs md:text-sm text-pink-100 mb-6 font-medium leading-relaxed" data-i18n="mapPortalSub">
+                    Explore real-time vegetation data and green cover insights across Gujarat with AI satellite telemetry.
+                </p>
+                <a href="#" onclick="event.preventDefault(); handleMapClick();" class="btn-gradient-pink text-white font-extrabold text-xs md:text-sm px-6 py-3 rounded-xl inline-flex items-center gap-2.5 transition shadow-lg">
+                    <i class="fa-solid fa-map"></i> <span data-i18n="openMapBtn">Open Interactive Map</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ESSENTIAL SERVICES GRID -->
+    <div class="animated-section-banner relative py-12 overflow-hidden">
+        <div class="floating-orb-1 bottom-10 right-20"></div>
+
+        <section id="servicesSection" class="max-w-7xl mx-auto px-4 relative z-10" tabindex="-1">
+            <div class="flex justify-between items-end mb-8">
+                <div>
+                    <span class="text-xs uppercase tracking-widest font-black text-pink-700 dark:text-pink-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-sparkles text-rose-500"></i> <span data-i18n="servicesTag">Citizen Services</span>
+                    </span>
+                    <h2 class="text-2xl md:text-4xl font-heading font-black text-pink-950 dark:text-white mt-1" data-i18n="servicesTitle">Essential Services, Simplified</h2>
+                </div>
+                <a href="https://enagar.gujarat.gov.in/" target="_blank" class="text-pink-700 dark:text-pink-300 text-xs md:text-sm font-extrabold flex items-center gap-1.5 hover:text-rose-600 transition">
+                    <span data-i18n="viewAllServices">View All Services</span> <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                <div onclick="fetchServiceData('srvBirth')" class="shining-card p-5 rounded-2xl text-center flex flex-col items-center justify-between group cursor-pointer">
+                    <div class="w-12 h-12 rounded-xl bg-pink-100 dark:bg-pink-900/80 text-pink-600 dark:text-pink-300 flex items-center justify-center text-xl mb-3 group-hover:scale-110 group-hover:bg-pink-600 group-hover:text-white transition-all shadow-sm">
+                        <i class="fa-solid fa-file-lines"></i>
+                    </div>
+                    <h3 class="text-xs md:text-sm font-bold text-pink-950 dark:text-white" data-i18n="srvBirth">Birth Certificate</h3>
+                    <span class="text-[11px] text-pink-600 font-bold mt-1" data-i18n="applyOnline">Apply online</span>
+                </div>
+
+                <div onclick="fetchServiceData('srvDeath')" class="shining-card p-5 rounded-2xl text-center flex flex-col items-center justify-between group cursor-pointer">
+                    <div class="w-12 h-12 rounded-xl bg-rose-100 dark:bg-pink-900/80 text-rose-600 dark:text-rose-300 flex items-center justify-center text-xl mb-3 group-hover:scale-110 group-hover:bg-rose-600 group-hover:text-white transition-all shadow-sm">
+                        <i class="fa-solid fa-id-card"></i>
+                    </div>
+                    <h3 class="text-xs md:text-sm font-bold text-pink-950 dark:text-white" data-i18n="srvDeath">Death Certificate</h3>
+                    <span class="text-[11px] text-rose-600 font-bold mt-1" data-i18n="applyOnline">Apply online</span>
+                </div>
+
+                <div onclick="fetchServiceData('srvPropTax')" class="shining-card p-5 rounded-2xl text-center flex flex-col items-center justify-between group cursor-pointer">
+                    <div class="w-12 h-12 rounded-xl bg-pink-100 dark:bg-pink-900/80 text-pink-700 dark:text-pink-300 flex items-center justify-center text-xl mb-3 group-hover:scale-110 group-hover:bg-pink-600 group-hover:text-white transition-all shadow-sm">
+                        <i class="fa-solid fa-house-chimney"></i>
+                    </div>
+                    <h3 class="text-xs md:text-sm font-bold text-pink-950 dark:text-white" data-i18n="srvPropTax">Property Tax</h3>
+                    <span class="text-[11px] text-pink-600 font-bold mt-1" data-i18n="payOnline">Pay online</span>
+                </div>
+
+                <div onclick="fetchServiceData('srvWater')" class="shining-card p-5 rounded-2xl text-center flex flex-col items-center justify-between group cursor-pointer">
+                    <div class="w-12 h-12 rounded-xl bg-rose-100 dark:bg-pink-900/80 text-rose-700 dark:text-rose-300 flex items-center justify-center text-xl mb-3 group-hover:scale-110 group-hover:bg-rose-600 group-hover:text-white transition-all shadow-sm">
+                        <i class="fa-solid fa-droplet"></i>
+                    </div>
+                    <h3 class="text-xs md:text-sm font-bold text-pink-950 dark:text-white" data-i18n="srvWater">Water Bill</h3>
+                    <span class="text-[11px] text-rose-600 font-bold mt-1" data-i18n="payOnline">Pay online</span>
+                </div>
+
+                <div onclick="fetchServiceData('srvBuilding')" class="shining-card p-5 rounded-2xl text-center flex flex-col items-center justify-between group cursor-pointer">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 dark:bg-pink-900/80 text-amber-700 dark:text-amber-300 flex items-center justify-center text-xl mb-3 group-hover:scale-110 group-hover:bg-amber-600 group-hover:text-white transition-all shadow-sm">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+                    <h3 class="text-xs md:text-sm font-bold text-pink-950 dark:text-white" data-i18n="srvBuilding">Building Plan</h3>
+                    <span class="text-[11px] text-amber-600 font-bold mt-1" data-i18n="applyOnline">Apply online</span>
+                </div>
+
+                <div onclick="fetchServiceData('srvTrade')" class="shining-card p-5 rounded-2xl text-center flex flex-col items-center justify-between group cursor-pointer">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-pink-900/80 text-emerald-700 dark:text-emerald-300 flex items-center justify-center text-xl mb-3 group-hover:scale-110 group-hover:bg-emerald-600 group-hover:text-white transition-all shadow-sm">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="text-xs md:text-sm font-bold text-pink-950 dark:text-white" data-i18n="srvTrade">Trade License</h3>
+                    <span class="text-[11px] text-emerald-600 font-bold mt-1" data-i18n="applyOnline">Apply online</span>
+                </div>
+
+                <div onclick="fetchServiceData('srvGrievance')" class="shining-card p-5 rounded-2xl text-center flex flex-col items-center justify-between group cursor-pointer">
+                    <div class="w-12 h-12 rounded-xl bg-rose-100 dark:bg-pink-900/80 text-rose-700 dark:text-rose-300 flex items-center justify-center text-xl mb-3 group-hover:scale-110 group-hover:bg-rose-600 group-hover:text-white transition-all shadow-sm">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                    </div>
+                    <h3 class="text-xs md:text-sm font-bold text-pink-950 dark:text-white" data-i18n="srvGrievance">Grievance</h3>
+                    <span class="text-[11px] text-rose-600 font-bold mt-1" data-i18n="fileComplaint">File complaint</span>
+                </div>
+
+                <div onclick="fetchServiceData('srvHealth')" class="shining-card p-5 rounded-2xl text-center flex flex-col items-center justify-between group cursor-pointer">
+                    <div class="w-12 h-12 rounded-xl bg-pink-100 dark:bg-pink-900/80 text-pink-700 dark:text-pink-300 flex items-center justify-center text-xl mb-3 group-hover:scale-110 group-hover:bg-pink-600 group-hover:text-white transition-all shadow-sm">
+                        <i class="fa-solid fa-stethoscope"></i>
+                    </div>
+                    <h3 class="text-xs md:text-sm font-bold text-pink-950 dark:text-white" data-i18n="srvHealth">Health Services</h3>
+                    <span class="text-[11px] text-pink-600 font-bold mt-1" data-i18n="viewDetails">View details</span>
+                </div>
+
+                <div onclick="fetchServiceData('srvAgri')" class="shining-card p-5 rounded-2xl text-center flex flex-col items-center justify-between group cursor-pointer">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-pink-900/80 text-emerald-700 dark:text-emerald-300 flex items-center justify-center text-xl mb-3 group-hover:scale-110 group-hover:bg-emerald-600 group-hover:text-white transition-all shadow-sm">
+                        <i class="fa-solid fa-wheat-awn"></i>
+                    </div>
+                    <h3 class="text-xs md:text-sm font-bold text-pink-950 dark:text-white" data-i18n="srvAgri">Agriculture Support</h3>
+                    <span class="text-[11px] text-emerald-600 font-bold mt-1" data-i18n="getAdvisory">Get advisory</span>
+                </div>
+
+                <div onclick="fetchServiceData('srvSubsidy')" class="shining-card p-5 rounded-2xl text-center flex flex-col items-center justify-between group cursor-pointer">
+                    <div class="w-12 h-12 rounded-xl bg-pink-100 dark:bg-pink-900/80 text-pink-700 dark:text-pink-300 flex items-center justify-center text-xl mb-3 group-hover:scale-110 group-hover:bg-pink-600 group-hover:text-white transition-all shadow-sm">
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+                    </div>
+                    <h3 class="text-xs md:text-sm font-bold text-pink-950 dark:text-white" data-i18n="srvSubsidy">Subsidy Schemes</h3>
+                    <span class="text-[11px] text-pink-600 font-bold mt-1" data-i18n="checkEligibility">Check eligibility</span>
+                </div>
+
+                <div onclick="fetchServiceData('srvMarket')" class="shining-card p-5 rounded-2xl text-center flex flex-col items-center justify-between group cursor-pointer">
+                    <div class="w-12 h-12 rounded-xl bg-rose-100 dark:bg-pink-900/80 text-rose-700 dark:text-rose-300 flex items-center justify-center text-xl mb-3 group-hover:scale-110 group-hover:bg-rose-600 group-hover:text-white transition-all shadow-sm">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                    <h3 class="text-xs md:text-sm font-bold text-pink-950 dark:text-white" data-i18n="srvMarket">Market Yards</h3>
+                    <span class="text-[11px] text-rose-600 font-bold mt-1" data-i18n="findNearest">Find nearest</span>
+                </div>
+
+                <div onclick="fetchServiceData('srvTraining')" class="shining-card p-5 rounded-2xl text-center flex flex-col items-center justify-between group cursor-pointer">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 dark:bg-pink-900/80 text-amber-700 dark:text-amber-300 flex items-center justify-center text-xl mb-3 group-hover:scale-110 group-hover:bg-amber-600 group-hover:text-white transition-all shadow-sm">
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+                    <h3 class="text-xs md:text-sm font-bold text-pink-950 dark:text-white" data-i18n="srvTraining">Training & Events</h3>
+                    <span class="text-[11px] text-amber-600 font-bold mt-1" data-i18n="viewCalendar">View calendar</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- AGRI SOLUTIONS SECTION WITH MOVEABLE CAROUSEL -->
+    <section class="max-w-7xl mx-auto px-4 my-16">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <span class="text-xs uppercase tracking-widest font-black text-pink-600 dark:text-pink-300 bg-pink-100 dark:bg-pink-950 border border-pink-300 dark:border-pink-800 px-3.5 py-1 rounded-full" data-i18n="agriBadge">Agri Solutions</span>
+                <h2 class="text-2xl md:text-4xl font-heading font-black text-pink-950 dark:text-white mt-3 mb-4 leading-tight" data-i18n="agriTitle">
+                    Innovative Solutions for a Stronger Rural Economy
+                </h2>
+                <p class="text-rose-900 dark:text-pink-200 text-sm mb-6 leading-relaxed font-semibold" data-i18n="agriSub">
+                    From smart farming tools to market linkages, we provide end-to-end support for farmers and rural entrepreneurs.
+                </p>
+
+                <ul class="space-y-3.5 mb-8 text-sm text-pink-950 dark:text-pink-100 font-extrabold">
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-circle-check text-pink-600 dark:text-pink-400 text-xl"></i>
+                        <span data-i18n="agriFeat1">Smart Farming & Precision Agriculture</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-circle-check text-rose-600 dark:text-rose-400 text-xl"></i>
+                        <span data-i18n="agriFeat2">Agri-Produce Management & Processing</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-circle-check text-amber-600 dark:text-amber-400 text-xl"></i>
+                        <span data-i18n="agriFeat3">Market Access & Price Discovery</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400 text-xl"></i>
+                        <span data-i18n="agriFeat4">Capacity Building & Training Programs</span>
+                    </li>
+                </ul>
+
+                <button onclick="openAgriExplorationModal()" class="btn-gradient-pink text-white font-extrabold text-sm px-7 py-3.5 rounded-xl inline-block shadow-lg transition" data-i18n="exploreAgriBtn">
+                    Explore Agri Solutions
+                </button>
+            </div>
+
+            <!-- MOVEABLE CAROUSEL IMAGES -->
+            <div class="relative group">
+                <div class="absolute -inset-2 bg-gradient-to-r from-pink-500 via-rose-500 to-pink-700 rounded-3xl blur-lg opacity-40"></div>
+                <div class="relative rounded-2xl overflow-hidden shadow-2xl h-[380px] border border-pink-300 dark:border-pink-800">
+                    <img id="carouselImage" src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Agri Technology" class="w-full h-full object-cover transition-opacity duration-500">
+                    <div id="carouselCaption" class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-pink-950 via-pink-950/80 to-transparent p-5 text-pink-100 text-xs font-extrabold">
+                        Smart Farming & Satellite Moisture Telemetry
+                    </div>
+                </div>
+
+                <button onclick="moveCarousel(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-pink-950/90 text-pink-300 border border-pink-500/40 flex items-center justify-center hover:bg-pink-600 hover:text-white transition z-10 shadow-lg">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button onclick="moveCarousel(1)" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-pink-950/90 text-pink-300 border border-pink-500/40 flex items-center justify-center hover:bg-pink-600 hover:text-white transition z-10 shadow-lg">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUICK ACTION HUB (GRIEVANCE TRACKING) -->
+    <section class="max-w-7xl mx-auto px-4 my-16">
+        <div class="shining-card rounded-3xl p-8 bg-gradient-to-br from-pink-50/80 via-blushCardBg to-rose-50/50 dark:from-pink-950 dark:via-[#200517] dark:to-pink-950 border border-pink-300 dark:border-pink-800">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+                <div class="lg:col-span-2">
+                    <span class="text-xs uppercase font-black text-pink-600 dark:text-pink-400 tracking-wider">✨ Quick Action Hub</span>
+                    <h2 class="text-2xl md:text-3xl font-heading font-black text-pink-950 dark:text-white mt-1 mb-2" data-i18n="trackTitle">Track Your Application or Grievance</h2>
+                    <p class="text-xs md:text-sm text-rose-900 dark:text-pink-200 mb-6 font-semibold" data-i18n="trackSub">Enter your Application ID or Complaint Reference Number to get real-time progress updates.</p>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input id="trackingInput" type="text" placeholder="e.g. NDMC-2026-89234" class="flex-1 bg-white dark:bg-pink-950 text-pink-950 dark:text-pink-100 border border-pink-300 dark:border-pink-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-pink-500 shadow-inner font-semibold">
+                        <button onclick="handleTracking()" class="btn-gradient-pink text-white font-extrabold text-sm px-8 py-3 rounded-xl shadow-md transition" data-i18n="trackBtn">
+                            Track Status
+                        </button>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-pink-950 via-rose-950 to-pink-950 text-white rounded-2xl p-6 shadow-xl relative overflow-hidden border border-pink-500/30">
+                    <div class="absolute -right-4 -bottom-4 text-pink-500/20 text-8xl"><i class="fa-solid fa-headset"></i></div>
+                    <h3 class="text-base font-extrabold text-pink-200 mb-1">Emergency Helplines</h3>
+                    <p class="text-xs text-pink-300 mb-4 font-semibold">24/7 Municipal Assistance Toll-Free</p>
+                    <div class="space-y-2 text-sm font-bold">
+                        <div class="flex justify-between border-b border-pink-800 pb-1.5">
+                            <span class="text-pink-200 font-normal">Disaster Response:</span>
+                            <span class="text-pink-400">1800-425-0011</span>
+                        </div>
+                        <div class="flex justify-between border-b border-pink-800 pb-1.5">
+                            <span class="text-pink-200 font-normal">Water Supply Toll-Free:</span>
+                            <span class="text-pink-400">1916</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HIGH-CONTRAST REWARDS & PARTICIPATION SECTION -->
+    <section class="bg-gradient-to-b from-pink-950 via-rose-950 to-pink-950 text-white py-16 px-4 my-12 border-y border-pink-500/30 relative">
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="flex justify-between items-end mb-10">
+                <div>
+                    <span class="text-xs uppercase tracking-widest font-black text-pink-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-leaf text-xs text-emerald-400"></i> <span data-i18n="rewardsTag">Rewards & Participation</span>
+                    </span>
+                    <h2 class="text-2xl md:text-4xl font-heading font-black text-shine-light mt-1" data-i18n="rewardsTitle">Your Actions, Our Green Future</h2>
+                </div>
+                <a href="#" onclick="event.preventDefault(); openRewardPointsModal();" class="text-xs md:text-sm text-pink-300 hover:text-white font-extrabold flex items-center gap-1.5 transition">
+                    <span data-i18n="viewDetails">View details</span> <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="shining-card rounded-2xl p-6 flex flex-col items-center text-center justify-between border-emerald-500/60 shadow-xl">
+                    <div class="text-3xl text-amber-500 mb-2"><i class="fa-solid fa-trophy"></i></div>
+                    <h3 class="text-base font-black text-pink-950 dark:text-white" data-i18n="cardGreenRewards">Green Rewards</h3>
+                    <div class="text-3xl font-black text-emerald-600 dark:text-emerald-400 my-3">+120</div>
+                    <p class="text-xs text-rose-950 dark:text-pink-200 mb-6 leading-relaxed font-extrabold" data-i18n="cardGreenRewardsSub">Earn points for green actions like plantation, clean drives and waste segregation.</p>
+                    <button onclick="openRewardPointsModal()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs py-3 rounded-xl transition shadow-lg" data-i18n="btnClaimReward">Claim Reward</button>
+                </div>
+
+                <div class="shining-card rounded-2xl p-6 flex flex-col items-center text-center justify-between border-rose-500/60 shadow-xl">
+                    <div class="text-3xl text-rose-600 mb-2"><i class="fa-solid fa-gavel"></i></div>
+                    <h3 class="text-base font-black text-pink-950 dark:text-white" data-i18n="cardPenalty">Violation Penalty</h3>
+                    <div class="text-3xl font-black text-rose-600 dark:text-rose-400 my-3">-30</div>
+                    <p class="text-xs text-rose-950 dark:text-pink-200 mb-6 leading-relaxed font-extrabold" data-i18n="cardPenaltySub">Penalty for illegal tree cutting, littering, burning waste and environmental violations.</p>
+                    <button onclick="handleRewardAction('penaltyNotice')" class="w-full bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-xs py-3 rounded-xl transition shadow-lg" data-i18n="btnViewNotice">View Notice</button>
+                </div>
+
+                <div class="shining-card rounded-2xl p-6 flex flex-col items-center text-center justify-between border-pink-500/60 shadow-xl">
+                    <div class="text-3xl text-pink-600 mb-2"><i class="fa-solid fa-seedling"></i></div>
+                    <h3 class="text-base font-black text-pink-950 dark:text-white" data-i18n="cardEcoScore">Citizen Eco Score</h3>
+                    <div class="text-3xl font-black text-pink-600 dark:text-pink-400 my-3">90</div>
+                    <p class="text-xs text-rose-950 dark:text-pink-200 mb-6 leading-relaxed font-extrabold" data-i18n="cardEcoScoreSub">Eco Score = Reward Points – Penalty Points</p>
+                    <button onclick="handleRewardAction('redeem')" class="w-full bg-pink-600 hover:bg-pink-500 text-white font-extrabold text-xs py-3 rounded-xl transition shadow-lg" data-i18n="btnRedeemBenefits">Redeem Benefits</button>
+                </div>
+
+                <div class="shining-card rounded-2xl p-6 flex flex-col items-center text-center justify-between border-amber-500/60 shadow-xl">
+                    <div class="text-3xl text-amber-500 mb-2"><i class="fa-solid fa-award"></i></div>
+                    <h3 class="text-base font-black text-pink-950 dark:text-white" data-i18n="cardWardRanking">Ward Green Ranking</h3>
+                    <div class="text-3xl font-black text-amber-600 dark:text-amber-400 my-3">#05</div>
+                    <p class="text-xs text-rose-950 dark:text-pink-200 mb-6 leading-relaxed font-extrabold" data-i18n="cardWardRankingSub">Your ward is among the top green zones based on citizen participation.</p>
+                    <button onclick="handleRewardAction('ranking')" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs py-3 rounded-xl transition shadow-lg" data-i18n="btnViewRanking">View Ranking</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANIMATED BANNER CONTAINER 3: VOICES OF NITI-DARPANA (TESTIMONIALS) -->
+    <div class="animated-section-banner relative py-12 overflow-hidden">
+        <div class="floating-orb-2 top-5 left-1/3"></div>
+
+        <section class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs uppercase font-black text-pink-600 dark:text-pink-400 bg-pink-100 dark:bg-pink-950 border border-pink-300 dark:border-pink-800 px-3.5 py-1 rounded-full">✨ Real Impact</span>
+                <h2 class="text-2xl md:text-3xl font-heading font-black text-pink-950 dark:text-white mt-2" data-i18n="impactTitle">Voices of Niti-Darpana</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="shining-card p-6 rounded-2xl">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-pink-600 text-white flex items-center justify-center font-bold text-sm">RK</div>
+                        <div>
+                            <h4 class="text-sm font-bold text-pink-950 dark:text-white">Rajesh Kumar</h4>
+                            <p class="text-xs text-pink-600 font-semibold">Progressive Farmer, Ward 12</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-rose-950 dark:text-pink-200 leading-relaxed italic font-extrabold">"The Agri Support advisory and soil-health tracking doubled my yield this season. The portal is extremely easy to use!"</p>
+                </div>
+                <div class="shining-card p-6 rounded-2xl">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-rose-600 text-white flex items-center justify-center font-bold text-sm">PS</div>
+                        <div>
+                            <h4 class="text-sm font-bold text-pink-950 dark:text-white">Priya Sharma</h4>
+                            <p class="text-xs text-rose-600 font-semibold">Urban Citizen, Ward 05</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-rose-950 dark:text-pink-200 leading-relaxed italic font-extrabold">"Applied for trade license and property tax online. Processed within 24 hours without visiting any government office!"</p>
+                </div>
+                <div class="shining-card p-6 rounded-2xl">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-pink-700 text-white flex items-center justify-center font-bold text-sm">AM</div>
+                        <div>
+                            <h4 class="text-sm font-bold text-pink-950 dark:text-white">Amit Mehta</h4>
+                            <p class="text-xs text-pink-700 font-semibold">Green Rewards Advocate</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-rose-950 dark:text-pink-200 leading-relaxed italic font-extrabold">"Our neighborhood active participation boosted our Ward Green Ranking to #05. Eco-score rewards were redeemed instantly."</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER WITH CLEAN SOCIAL MEDIA ICONS -->
+    <footer id="footerSection" class="bg-gradient-to-b from-pink-950 to-black text-pink-200 text-xs pt-16 pb-8 border-t border-pink-500/30">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+            <div>
+                <span class="font-heading font-black text-white text-base">Niti-Darpana</span>
+                <p class="text-pink-300 my-3 font-medium">Committed to sustainable governance in Gujarat State.</p>
+                
+                <div class="flex items-center space-x-3 mt-4">
+                    <a href="https://www.facebook.com/share/1KKm15VNn8/" target="_blank" class="w-9 h-9 rounded-full bg-pink-900/80 border border-pink-500/40 text-pink-200 flex items-center justify-center hover:bg-pink-600 hover:text-white transition shadow-sm hover:scale-110" title="Facebook Official Page">
+                        <i class="fa-brands fa-facebook-f text-sm"></i>
+                    </a>
+                    <a href="https://www.instagram.com/niti_darpana_26?utm_source=qr&igsh=MXVmbTJnM3Y2bW9waA==" target="_blank" class="w-9 h-9 rounded-full bg-gradient-to-tr from-rose-600 via-pink-600 to-amber-500 text-white flex items-center justify-center hover:scale-110 transition shadow-md ring-2 ring-pink-400/50" title="Instagram Official Page">
+                        <i class="fa-brands fa-instagram text-base"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@NitiDarpana" target="_blank" class="w-9 h-9 rounded-full bg-pink-900/80 border border-pink-500/40 text-pink-200 flex items-center justify-center hover:bg-rose-600 hover:text-white transition shadow-sm hover:scale-110" title="YouTube Official Channel">
+                        <i class="fa-brands fa-youtube text-sm"></i>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-3">Quick Contact</h4>
+                <p>📍 Civic Center, Sector 10/A, Gandhinagar, Gujarat</p>
+                <p class="my-1">📞 +91 8208010392</p>
+                <p>✉️ Nitidarpana2026@gmail.com</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-3">Government Portals</h4>
+                <ul class="space-y-1 font-medium">
+                    <li><a href="https://enagar.gujarat.gov.in/" target="_blank" class="hover:text-pink-300 transition">eNagar Gujarat</a></li>
+                    <li><a href="https://udd.gujarat.gov.in/" target="_blank" class="hover:text-pink-300 transition">Urban Development Dept</a></li>
+                    <li><a href="https://rtionline.gujarat.gov.in/" target="_blank" class="hover:text-pink-300 transition">RTI Online Gujarat</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-3">Emergency Lines</h4>
+                <p>Disaster Response: 1800-425-0011</p>
+                <p class="mt-1">Water Supply: 1916</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- DYNAMIC DATA DISPLAY MODAL -->
+    <div id="apiModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
+        <div class="shining-card p-6 md:p-8 rounded-3xl max-w-5xl w-full mx-4 shadow-2xl border border-pink-400 dark:border-pink-800 relative transform scale-95 transition-transform duration-300 max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-pink-100 dark:bg-pink-900 text-pink-800 dark:text-pink-200 border border-pink-300 flex items-center justify-center hover:bg-rose-600 hover:text-white transition z-10">
+                <i class="fa-solid fa-xmark text-base"></i>
+            </button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- FULL SCREEN GUJARAT SATELLITE MAP OVERLAY -->
+    <div id="fullScreenMapModal" class="fixed inset-0 bg-black z-50 hidden flex-col">
+        <div class="bg-pink-950 text-white p-4 flex justify-between items-center border-b border-pink-500/30 z-10">
+            <div>
+                <span class="text-xs uppercase font-extrabold text-pink-300">GIS Satellite Telemetry Portal</span>
+                <h3 class="text-base md:text-lg font-bold">Gujarat State Green Cover & Sensor Map</h3>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="toggleMapType()" class="bg-pink-900 hover:bg-pink-800 text-white px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border border-pink-500/40">
+                    <i class="fa-solid fa-layer-group"></i> Toggle View
+                </button>
+                <button onclick="closeMapModal()" class="bg-rose-600 hover:bg-rose-700 text-white px-4 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-2">
+                    <i class="fa-solid fa-xmark"></i> Close Fullscreen
+                </button>
+            </div>
+        </div>
+
+        <div class="relative w-full flex-1">
+            <div id="satelliteMap" class="w-full h-full"></div>
+
+            <!-- DYNAMIC 360 COMPASS OVERLAY -->
+            <div class="absolute top-6 right-6 z-[1000] bg-pink-950/90 backdrop-blur-md border border-pink-500/40 p-3 rounded-2xl text-center shadow-2xl text-white w-32">
+                <div class="relative w-20 h-20 mx-auto flex items-center justify-center">
+                    <div id="compassRing" class="compass-ring-element absolute inset-0 border-2 border-dashed border-pink-300 rounded-full flex items-center justify-center shadow-inner">
+                        <span class="absolute top-0.5 text-[10px] font-black text-rose-400">N</span>
+                        <span class="absolute bottom-0.5 text-[10px] font-black text-gray-400">S</span>
+                        <span class="absolute left-1 text-[10px] font-black text-gray-400">W</span>
+                        <span class="absolute right-1 text-[10px] font-black text-gray-400">E</span>
+                    </div>
+                    <i id="compassPointer" class="fa-solid fa-compass text-3xl text-pink-300 animate-pulse transition-transform duration-500"></i>
+                </div>
+                <div class="text-[10px] font-extrabold mt-1.5 text-pink-200 tracking-wider" id="compassHeading">0° NORTH</div>
+                <div class="flex justify-center gap-1.5 mt-2">
+                    <button onclick="rotateCompass(-45)" class="bg-pink-900/80 border border-pink-500/40 px-2 py-0.5 rounded text-[10px] font-extrabold hover:bg-pink-600 hover:text-white transition">↺ 45°</button>
+                    <button onclick="rotateCompass(45)" class="bg-pink-900/80 border border-pink-500/40 px-2 py-0.5 rounded text-[10px] font-extrabold hover:bg-pink-600 hover:text-white transition">↻ 45°</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mapTelemetryBar" class="bg-pink-950 text-pink-200 text-xs py-3 px-6 border-t border-pink-500/30 flex flex-wrap justify-between items-center gap-4">
+            <span>Loading Gujarat forest telemetry data...</span>
+        </div>
+    </div>
+
+    <!-- AI ADVISOR CHATBOT FLOATING WIDGET -->
+    <div id="aiChatWidget" class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+        <div id="aiChatWindow" class="hidden w-80 md:w-96 bg-white dark:bg-[#3b0a22] border-2 border-pink-400 dark:border-pink-800 rounded-3xl shadow-2xl overflow-hidden flex-col mb-4 transition-all duration-300 transform scale-95 opacity-0">
+            <div class="bg-gradient-to-r from-pink-600 via-rose-600 to-pink-800 text-white p-4 flex justify-between items-center">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-sm font-black">
+                        🤖
+                    </div>
+                    <div>
+                        <h4 class="font-extrabold text-xs">Niti AI Help Guide</h4>
+                        <span class="text-[10px] text-pink-200 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Online Guide</span>
+                    </div>
+                </div>
+                <button onclick="toggleAiChat()" class="text-white hover:text-pink-200 text-sm font-bold"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div id="aiMessages" class="p-4 h-72 overflow-y-auto text-xs space-y-3 bg-pink-50/40 dark:bg-pink-950/40">
+                <div class="bg-pink-100 dark:bg-pink-900/80 text-pink-950 dark:text-pink-100 p-3 rounded-2xl rounded-tl-none border border-pink-200 dark:border-pink-800 font-semibold">
+                    👋 Welcome! I am Niti AI Help Guide. Ask me any questions about health services, agriculture support, property tax, solar subsidies, or website navigation!
+                </div>
+            </div>
+
+            <div class="p-2 border-t border-pink-200 dark:border-pink-800 bg-white dark:bg-[#3b0a22] flex gap-1.5 overflow-x-auto text-[10px]">
+                <button onclick="sendQuickAiQuery('Health Services')" class="bg-pink-100 dark:bg-pink-900 text-pink-900 dark:text-pink-100 px-2.5 py-1 rounded-full whitespace-nowrap font-bold hover:bg-pink-200">🩺 Health Services</button>
+                <button onclick="sendQuickAiQuery('Agriculture Support')" class="bg-pink-100 dark:bg-pink-900 text-pink-900 dark:text-pink-100 px-2.5 py-1 rounded-full whitespace-nowrap font-bold hover:bg-pink-200">🌾 Agriculture</button>
+                <button onclick="sendQuickAiQuery('Property Tax')" class="bg-pink-100 dark:bg-pink-900 text-pink-900 dark:text-pink-100 px-2.5 py-1 rounded-full whitespace-nowrap font-bold hover:bg-pink-200">🏠 Property Tax</button>
+            </div>
+
+            <form onsubmit="handleAiMessageSubmit(event)" class="p-2.5 bg-pink-100/50 dark:bg-pink-950 flex gap-2 border-t border-pink-200 dark:border-pink-800">
+                <input id="aiInput" type="text" placeholder="Ask any question..." class="flex-1 bg-white dark:bg-pink-900/80 text-xs px-3.5 py-2 rounded-xl border border-pink-300 dark:border-pink-700 focus:outline-none dark:text-white font-semibold">
+                <button type="submit" class="btn-gradient-pink text-white px-3.5 py-2 rounded-xl text-xs font-bold"><i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+        </div>
+
+        <button onclick="toggleAiChat()" class="btn-gradient-pink text-white p-3.5 rounded-full shadow-2xl flex items-center justify-center gap-2 hover:scale-105 transition transform">
+            <i class="fa-solid fa-robot text-lg"></i>
+            <span class="text-xs font-extrabold pr-1 hidden md:inline">Niti AI Help Guide</span>
+        </button>
+    </div>
+
+    <!-- FRONTEND JAVASCRIPT -->
+    <script>
+        const API_BASE = '/api';
+        let currentUser = null;
+
+        const searchItemsDatabase = [
+            { title: "Birth Certificate Application", category: "Citizen Services", icon: "fa-file-lines" },
+            { title: "Death Certificate Registration", category: "Citizen Services", icon: "fa-id-card" },
+            { title: "Property Tax Online Payment", category: "Tax Portal", icon: "fa-house-chimney" },
+            { title: "Water Bill Payment & Metering", category: "Utility", icon: "fa-droplet" },
+            { title: "Building Plan Approval System (BPAS)", category: "Permits", icon: "fa-building" },
+            { title: "Trade & Business Licensing Portal", category: "Licenses", icon: "fa-award" },
+            { title: "Public Grievance Redressal Portal", category: "Complaints", icon: "fa-circle-exclamation" },
+            { title: "Municipal Health Services & OPD Booking", category: "Health", icon: "fa-stethoscope" },
+            { title: "Agriculture & Soil Health Support", category: "Agri Support", icon: "fa-wheat-awn" },
+            { title: "Solar Pump & Rural Subsidy Schemes", category: "Agri Schemes", icon: "fa-indian-rupee-sign" },
+            { title: "APMC Market Yards & Daily Crop Prices", category: "Market Rates", icon: "fa-cart-shopping" },
+            { title: "Farmer Training Programs & Workshops", category: "Events", icon: "fa-calendar-days" },
+            { title: "List Of Municipalities in Gujarat", category: "Municipalities", icon: "fa-city" },
+            { title: "Urban Development & Urban Housing Dept", category: "Government Dept", icon: "fa-landmark" },
+            { title: "e-Nagar Gujarat State Portal", category: "State Portal", icon: "fa-globe" },
+            { title: "Gujarat Urban Development Mission (GUDM)", category: "Corporation", icon: "fa-building-columns" },
+            { title: "Right to Information (RTI) Online Gujarat", category: "RTI Portal", icon: "fa-scale-balanced" },
+            { title: "Vegetation & GIS Satellite Monitoring Map", category: "GIS Telemetry", icon: "fa-map-location-dot" }
+        ];
+
+        function renderCustomDropdownOptions(items) {
+            const container = document.getElementById('searchSuggestionItems');
+            if (!container) return;
+
+            let html = "";
+            items.forEach(item => {
+                html += `
+                    <div onclick="selectSearchSuggestion('${item.title}')" class="px-3.5 py-2.5 hover:bg-pink-100 dark:hover:bg-pink-900/80 cursor-pointer transition flex items-center justify-between group border-b border-pink-100/60 dark:border-pink-900/40 last:border-0">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-7 h-7 rounded-lg bg-pink-200 dark:bg-pink-900 text-pink-700 dark:text-pink-300 flex items-center justify-center text-xs group-hover:scale-110 group-hover:bg-pink-600 group-hover:text-white transition">
+                                <i class="fa-solid ${item.icon}"></i>
+                            </div>
+                            <div>
+                                <h5 class="text-xs font-bold text-pink-950 dark:text-pink-100 group-hover:text-pink-700 dark:group-hover:text-pink-300 transition">${item.title}</h5>
+                                <span class="text-[10px] text-rose-800 dark:text-pink-400 font-medium">${item.category}</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-arrow-right text-[10px] text-pink-400 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function showCustomDropdown() {
+            const dropdown = document.getElementById('customSearchDropdown');
+            if (dropdown) {
+                renderCustomDropdownOptions(searchItemsDatabase);
+                dropdown.classList.remove('hidden');
+            }
+        }
+
+        function filterSearchSuggestions() {
+            const input = document.getElementById('globalSearchInput');
+            const query = input ? input.value.toLowerCase().trim() : '';
+            const dropdown = document.getElementById('customSearchDropdown');
+
+            if (!query) {
+                renderCustomDropdownOptions(searchItemsDatabase);
+                return;
+            }
+
+            const filtered = searchItemsDatabase.filter(i => 
+                i.title.toLowerCase().includes(query) || i.category.toLowerCase().includes(query)
+            );
+
+            renderCustomDropdownOptions(filtered.length > 0 ? filtered : searchItemsDatabase.slice(0, 4));
+            if (dropdown) dropdown.classList.remove('hidden');
+        }
+
+        function selectSearchSuggestion(val) {
+            const input = document.getElementById('globalSearchInput');
+            if (input) input.value = val;
+
+            const dropdown = document.getElementById('customSearchDropdown');
+            if (dropdown) dropdown.classList.add('hidden');
+
+            handleSearchSubmit(new Event('submit'));
+        }
+
+        document.addEventListener('click', (e) => {
+            const form = document.querySelector('form[onsubmit="handleSearchSubmit(event)"]');
+            const dropdown = document.getElementById('customSearchDropdown');
+            if (form && !form.contains(e.target) && dropdown) {
+                dropdown.classList.add('hidden');
+            }
+        });
+
+        // AUTHENTICATION & ADMIN CONTROL PANEL MODAL
+        function openLoginModal() {
+            if (currentUser) {
+                openAdminControlPanel();
+                return;
+            }
+
+            showModal(`
+                <div class="text-left space-y-4">
+                    <div>
+                        <span class="text-xs uppercase font-black text-pink-600 dark:text-pink-400">Citizen & Admin Gateway</span>
+                        <h3 class="text-2xl font-heading font-black text-pink-950 dark:text-white my-1">Portal Authentication</h3>
+                        <p class="text-xs text-rose-900 dark:text-pink-200 font-semibold">Official Admin Email: <strong class="text-pink-600 dark:text-pink-300">Nitidarpana2026@gmail.com</strong> | Password: <strong class="text-pink-600 dark:text-pink-300">Nitidarpana@20267</strong></p>
+                    </div>
+
+                    <form onsubmit="handleLoginSubmit(event)" class="space-y-4 bg-pink-50/80 dark:bg-pink-950/80 p-5 rounded-2xl border-2 border-pink-200 dark:border-pink-800">
+                        <div>
+                            <label class="text-xs font-extrabold text-pink-950 dark:text-pink-200">Username / Official Admin Email</label>
+                            <input id="loginUsername" type="text" value="Nitidarpana2026@gmail.com" required class="w-full bg-white dark:bg-pink-900 border border-pink-300 dark:border-pink-700 text-sm py-2.5 px-3.5 rounded-xl mt-1 focus:outline-none focus:ring-2 focus:ring-pink-500 text-pink-950 dark:text-white font-bold">
+                        </div>
+                        <div>
+                            <label class="text-xs font-extrabold text-pink-950 dark:text-pink-200">Password</label>
+                            <input id="loginPassword" type="password" value="Nitidarpana@20267" required class="w-full bg-white dark:bg-pink-900 border border-pink-300 dark:border-pink-700 text-sm py-2.5 px-3.5 rounded-xl mt-1 focus:outline-none focus:ring-2 focus:ring-pink-500 text-pink-950 dark:text-white font-bold">
+                        </div>
+                        <button type="submit" class="w-full btn-gradient-pink text-white font-black text-xs py-3.5 rounded-xl shadow-lg transition">Login to Account</button>
+                    </form>
+                </div>
+            `);
+        }
+
+        async function handleLoginSubmit(event) {
+            event.preventDefault();
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+
+            try {
+                const response = await fetch(`${API_BASE}/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                const res = await response.json();
+                if (res.success) {
+                    currentUser = res.user;
+                    document.getElementById('authBtnLabel').innerText = `Admin Panel (${res.user.name.split(' ')[0]})`;
+                    document.getElementById('userAuthBtn').setAttribute('onclick', 'openAdminControlPanel()');
+                    
+                    // FIXED: Directly launch the Dashboard when clicking "Continue to Dashboard"
+                    showModal(`
+                        <div class="text-center py-6 space-y-3">
+                            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto shadow-inner">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <h3 class="text-2xl font-heading font-black text-pink-950 dark:text-white">Welcome, ${res.user.name}!</h3>
+                            <p class="text-xs text-rose-900 dark:text-pink-200 font-bold">Role: <strong class="text-pink-600">${res.user.role}</strong> | ${res.user.ward}</p>
+                            <button onclick="openAdminControlPanel()" class="w-full btn-gradient-pink text-white font-black text-xs py-3.5 rounded-xl shadow-lg transition mt-2">
+                                Continue to Dashboard →
+                            </button>
+                        </div>
+                    `);
+                } else {
+                    alert(res.message);
+                }
+            } catch (err) {
+                alert("Login request failed. Server offline.");
+            }
+        }
+
+        // FULL EXECUTIVE ADMIN CONTROL PANEL & CREDITS MODAL
+        function openAdminControlPanel() {
+            showModal(`
+                <div class="text-left space-y-6">
+                    <div class="flex justify-between items-start border-b border-pink-200 dark:border-pink-800 pb-3">
+                        <div>
+                            <span class="bg-pink-600 text-white font-black text-[10px] uppercase px-3 py-1 rounded-full">Official Command Center</span>
+                            <h3 class="text-2xl font-heading font-black text-pink-950 dark:text-white mt-2">Niti-Darpana Super Admin Panel</h3>
+                            <p class="text-xs text-rose-900 dark:text-pink-200 font-bold">Logged in as: <strong class="text-pink-600 dark:text-pink-300">${currentUser ? currentUser.username : 'Nitidarpana2026@gmail.com'}</strong> (${currentUser ? currentUser.role : 'Super Admin HQ'})</p>
+                        </div>
+                        <button onclick="handleLogout()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold px-4 py-2 rounded-xl transition shadow"><i class="fa-solid fa-right-from-bracket mr-1"></i> Logout</button>
+                    </div>
+
+                    <!-- LIVE SYSTEM METRICS GRID -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+                        <div class="bg-pink-100 dark:bg-pink-900/80 p-3.5 rounded-2xl border border-pink-300 text-center">
+                            <div class="text-pink-600 dark:text-pink-300 text-xl font-black mb-1"><i class="fa-solid fa-server"></i></div>
+                            <div class="text-lg font-black text-pink-950 dark:text-white">100%</div>
+                            <div class="text-[10px] text-pink-700 dark:text-pink-300 font-extrabold uppercase">API Health</div>
+                        </div>
+                        <div class="bg-rose-100 dark:bg-pink-900/80 p-3.5 rounded-2xl border border-pink-300 text-center">
+                            <div class="text-rose-600 dark:text-rose-300 text-xl font-black mb-1"><i class="fa-solid fa-file-invoice"></i></div>
+                            <div class="text-lg font-black text-pink-950 dark:text-white">14,280</div>
+                            <div class="text-[10px] text-rose-700 dark:text-rose-300 font-extrabold uppercase">Apps Processed</div>
+                        </div>
+                        <div class="bg-emerald-100 dark:bg-pink-900/80 p-3.5 rounded-2xl border border-pink-300 text-center">
+                            <div class="text-emerald-600 dark:text-emerald-300 text-xl font-black mb-1"><i class="fa-solid fa-satellite-dish"></i></div>
+                            <div class="text-lg font-black text-pink-950 dark:text-white">840</div>
+                            <div class="text-[10px] text-emerald-700 dark:text-emerald-300 font-extrabold uppercase">Active IoT Sensors</div>
+                        </div>
+                        <div class="bg-amber-100 dark:bg-pink-900/80 p-3.5 rounded-2xl border border-pink-300 text-center">
+                            <div class="text-amber-600 dark:text-amber-300 text-xl font-black mb-1"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div class="text-lg font-black text-pink-950 dark:text-white">Active</div>
+                            <div class="text-[10px] text-amber-700 dark:text-amber-300 font-extrabold uppercase">GIGW Security</div>
+                        </div>
+                    </div>
+
+                    <!-- CONTRIBUTORS & CREDITS SECTION -->
+                    <div class="bg-gradient-to-r from-pink-950 via-rose-950 to-pink-950 text-white p-5 rounded-2xl border border-pink-500/40 shadow-xl space-y-3">
+                        <div class="flex justify-between items-center border-b border-pink-800/80 pb-2">
+                            <h4 class="font-heading font-black text-sm text-pink-200 flex items-center gap-2">
+                                <i class="fa-solid fa-code-merge text-pink-400"></i> Development & Innovation Team
+                            </h4>
+                            <span class="text-[10px] bg-pink-600 text-white font-extrabold px-2.5 py-0.5 rounded-full uppercase">Official Contributors</span>
+                        </div>
+                        <p class="text-[11px] text-pink-200 font-medium leading-relaxed">
+                            The architecture, design, AI engine integration, and GIS telemetry of <strong>Niti-Darpana Portal</strong> stands proudly contributed by:
+                        </p>
+                        
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+                            <div class="bg-black/40 backdrop-blur p-3 rounded-xl border border-pink-500/30 text-center group hover:border-pink-400 transition">
+                                <div class="w-9 h-9 mx-auto rounded-full bg-pink-600 text-white flex items-center justify-center font-black text-xs mb-1 group-hover:scale-110 transition">D</div>
+                                <div class="font-extrabold text-xs text-white">Dhruv</div>
+                                <div class="text-[9px] text-pink-300">Lead System Architect</div>
+                            </div>
+                            <div class="bg-black/40 backdrop-blur p-3 rounded-xl border border-pink-500/30 text-center group hover:border-pink-400 transition">
+                                <div class="w-9 h-9 mx-auto rounded-full bg-rose-600 text-white flex items-center justify-center font-black text-xs mb-1 group-hover:scale-110 transition">V</div>
+                                <div class="font-extrabold text-xs text-white">Vishal</div>
+                                <div class="text-[9px] text-pink-300">Full-Stack Engineer</div>
+                            </div>
+                            <div class="bg-black/40 backdrop-blur p-3 rounded-xl border border-pink-500/30 text-center group hover:border-pink-400 transition">
+                                <div class="w-9 h-9 mx-auto rounded-full bg-amber-500 text-slate-950 flex items-center justify-center font-black text-xs mb-1 group-hover:scale-110 transition">A</div>
+                                <div class="font-extrabold text-xs text-white">Atharva</div>
+                                <div class="text-[9px] text-pink-300">GIS Telemetry Lead</div>
+                            </div>
+                            <div class="bg-black/40 backdrop-blur p-3 rounded-xl border border-pink-500/30 text-center group hover:border-pink-400 transition">
+                                <div class="w-9 h-9 mx-auto rounded-full bg-emerald-600 text-white flex items-center justify-center font-black text-xs mb-1 group-hover:scale-110 transition">V</div>
+                                <div class="font-extrabold text-xs text-white">Vedant</div>
+                                <div class="text-[9px] text-pink-300">UI/UX & AI Engine</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="closeModal()" class="w-full btn-gradient-pink text-white font-extrabold text-xs py-3 rounded-xl">Return to Portal</button>
+                </div>
+            `);
+        }
+
+        const translations = {
+            en: {
+                dark: "Dark", light: "Light", skipToContent: "Skip to Content", screenReader: "Screen Reader Access", municipalCorp: "Municipal Corporation", officialGov: "Official Government Portal", searchPlaceholder: "Search services, information...", login: "Login", navHome: "Home", navAbout: "About City", navCorp: "Corporation", navMunicipalities: "Municipalities", listMunicipalities: "List Of Municipalities", navServices: "Citizen Services", navTenders: "Tenders", navNotices: "Notices", navRti: "RTI", navContact: "Contact",
+                tickerBadge: "Updates", tickerContent: "🌾 Subsidized Solar Pump Scheme Applications Open until Month End  •  🏆 Niti-Darpana Wins Digital E-Governance Award 2026", heroBadge: "✨ Sustainable Urban & Rural Governance", heroTitle: "Empowering Agriculture.<br>Building Rural Futures.", heroSub: "Niti Darpana drives sustainable agriculture and rural development through technology, innovation, and citizen partnership.", exploreMap: "Explore Vegetation Map", citizenServicesBtn: "Citizen Services",
+                statPopulation: "Population Served", statWards: "Wards Covered", statServices: "Digital Services", statSatisfaction: "Citizen Satisfaction", mapPortalBadge: "✨ Smart Monitoring Portal", mapPortalTitle: "Open Vegetation<br>Monitoring Map", mapPortalSub: "Explore real-time vegetation data and green cover insights across Gujarat with AI satellite telemetry.", openMapBtn: "Open Interactive Map",
+                servicesTag: "Citizen Services", servicesTitle: "Essential Services, Simplified", viewAllServices: "View All Services", srvBirth: "Birth Certificate", srvDeath: "Death Certificate", srvPropTax: "Property Tax", srvWater: "Water Bill", srvBuilding: "Building Plan", srvTrade: "Trade License", srvGrievance: "Grievance", srvHealth: "Health Services", srvAgri: "Agriculture Support", srvSubsidy: "Subsidy Schemes", srvMarket: "Market Yards", srvTraining: "Training & Events", applyOnline: "Apply online", payOnline: "Pay online", fileComplaint: "File complaint", viewDetails: "View details", getAdvisory: "Get advisory", checkEligibility: "Check eligibility", findNearest: "Find nearest", viewCalendar: "View calendar",
+                agriBadge: "Agri Solutions", agriTitle: "Innovative Solutions for a Stronger Rural Economy", agriSub: "From smart farming tools to market linkages, we provide end-to-end support for farmers and rural entrepreneurs.", agriFeat1: "Smart Farming & Precision Agriculture", agriFeat2: "Agri-Produce Management & Processing", agriFeat3: "Market Access & Price Discovery", agriFeat4: "Capacity Building & Training Programs", exploreAgriBtn: "Explore Agri Solutions",
+                trackTitle: "Track Your Application or Grievance", trackSub: "Enter your Application ID or Complaint Reference Number to get real-time progress updates.", trackBtn: "Track Status", rewardsTag: "Rewards & Participation", rewardsTitle: "Your Actions, Our Green Future", cardGreenRewards: "Green Rewards", cardGreenRewardsSub: "Earn points for green actions like plantation, clean drives and waste segregation.", btnClaimReward: "Claim Reward", cardPenalty: "Violation Penalty", cardPenaltySub: "Penalty for illegal tree cutting, littering, burning waste and environmental violations.", btnViewNotice: "View Notice", cardEcoScore: "Citizen Eco Score", cardEcoScoreSub: "Eco Score = Reward Points – Penalty Points", btnRedeemBenefits: "Redeem Benefits", cardWardRanking: "Ward Green Ranking", cardWardRankingSub: "Your ward is among the top green zones based on citizen participation.", btnViewRanking: "View Ranking", impactTitle: "Voices of Niti-Darpana"
+            },
+            hi: {
+                dark: "डार्क", light: "लाइट", skipToContent: "सामग्री पर जाएं", screenReader: "स्क्रीन रीडर एक्सेस", municipalCorp: "नगर निगम", officialGov: "आधिकारिक सरकारी पोर्टल", searchPlaceholder: "सेवाएं, जानकारी खोजें...", login: "लॉगिन", navHome: "होम", navAbout: "शहर के बारे में", navCorp: "निगम", navMunicipalities: "नगर पालिकाएं", listMunicipalities: "नगर पालिकाओं की सूची", navServices: "नागरिक सेवाएं", navTenders: "निविदाएं", navNotices: "सूचनाएं", navRti: "आरटीआई", navContact: "संपर्क करें",
+                tickerBadge: "अपडेट्स", tickerContent: "🌾 सब्सिडी वाली सोलर पंप योजना आवेदन महीने के अंत तक खुले हैं  •  🏆 नीति-दर्पण ने डिजिटल ई-गवर्नेंस पुरस्कार 2026 जीता", heroBadge: "✨ सतत शहरी और ग्रामीण शासन", heroTitle: "कृषि को सशक्त बनाना।<br>ग्रामीण भविष्य का निर्माण।", heroSub: "नीति दर्पण प्रौद्योगिकी, नवाचार और नागरिक भागीदारी के माध्यम से सतत कृषि और ग्रामीण विकास को बढ़ावा देता है।", exploreMap: "वनस्पति मानचित्र देखें", citizenServicesBtn: "नागरिक सेवाएं",
+                statPopulation: "सेवा प्राप्त आबादी", statWards: "कवर किए गए वार्ड", statServices: "डिजिटल सेवाएं", statSatisfaction: "नागरिक संतुष्टि", mapPortalBadge: "✨ स्मार्ट मॉनिटरिंग पोर्टल", mapPortalTitle: "ओपन वनस्पति<br>मॉनिटरिंग मैप", mapPortalSub: "एआई उपग्रह टेलीमेट्री के साथ गुजरात भर में वास्तविक समय वनस्पति डेटा और हरित आवरण अंतर्दृष्टि देखें।", openMapBtn: "इंटरएक्टिव मैप खोलें",
+                servicesTag: "नागरिक सेवाएं", servicesTitle: "आवश्यक सेवाएं, सरल बनाई गईं", viewAllServices: "सभी सेवाएं देखें", srvBirth: "जन्म प्रमाण पत्र", srvDeath: "मृत्यु प्रमाण पत्र", srvPropTax: "संपत्ति कर", srvWater: "जल बिल", srvBuilding: "भवन योजना", srvTrade: "व्यापार लाइसेंस", srvGrievance: "शिकायत निवारण", srvHealth: "स्वास्थ्य सेवाएं", srvAgri: "कृषि सहायता", srvSubsidy: "सब्सिडी योजनाएं", srvMarket: "बाजार यार्ड (एपीएमसी)", srvTraining: "प्रशिक्षण और कार्यक्रम", applyOnline: "ऑनलाइन आवेदन करें", payOnline: "ऑनलाइन भुगतान करें", fileComplaint: "शिकायत दर्ज करें", viewDetails: "विवरण देखें", getAdvisory: "सलाह प्राप्त करें", checkEligibility: "पात्रता जांचें", findNearest: "निकटतम खोजें", viewCalendar: "कैलेण्डर देखें",
+                agriBadge: "कृषि समाधान", agriTitle: "मजबूत ग्रामीण अर्थव्यवस्था के लिए अभिनव समाधान", agriSub: "स्मार्ट खेती के उपकरणों से लेकर बाजार संपर्कों तक, हम किसानों और ग्रामीण उद्यमियों को संपूर्ण सहायता प्रदान करते हैं।", agriFeat1: "स्मार्ट फार्मिंग और सटीक कृषि", agriFeat2: "कृषि-उत्पाद प्रबंधन और प्रसंस्करण", agriFeat3: "बाजार पहुंच और मूल्य खोज", agriFeat4: "क्षमता निर्माण और प्रशिक्षण कार्यक्रम", exploreAgriBtn: "कृषि समाधान खोजें",
+                trackTitle: "अपने आवेदन या शिकायत को ट्रैक करें", trackSub: "वास्तविक समय प्रगति अपडेट प्राप्त करने के लिए अपना आवेदन आईडी दर्ज करें।", trackBtn: "स्थिति ट्रैक करें", rewardsTag: "पुरस्कार एवं भागीदारी", rewardsTitle: "आपके कार्य, हमारा हरित भविष्य", cardGreenRewards: "ग्रीन पुरस्कार", cardGreenRewardsSub: "वृक्षारोपण और कचरा पृथक्करण जैसे हरित कार्यों के लिए अंक अर्जित करें।", btnClaimReward: "पुरस्कार का दावा करें", cardPenalty: "उल्लंघन जुर्माना", cardPenaltySub: "पर्यावरण उल्लंघनों के लिए जुर्माना।", btnViewNotice: "नोटिस देखें", cardEcoScore: "नागरिक ईको स्कोर", cardEcoScoreSub: "ईको स्कोर = पुरस्कार अंक - जुर्माना अंक", btnRedeemBenefits: "लाभ रिडीम करें", cardWardRanking: "वार्ड ग्रीन रैंकिंग", cardWardRankingSub: "आपका वार्ड शीर्ष हरित क्षेत्रों में शामिल है।", btnViewRanking: "रैंकिंग देखें", impactTitle: "नीति-दर्पण की आवाजें"
+            },
+            gu: {
+                dark: "ડાર્ક", light: "લાઇટ", skipToContent: "સામગ્રી પર જાઓ", screenReader: "સ્ક્રીન રીડર એક્સેસ", municipalCorp: "મ્યુનિસિપલ કોર્પોરેશન", officialGov: "સત્તાવાર સરકારી પોર્ટલ", searchPlaceholder: "સેવાઓ, માહિતી શોધો...", login: "લોગિન", navHome: "હોમ", navAbout: "શહેર વિશે", navCorp: "કોર્પોરેશન", navMunicipalities: "નગરપાલિકાઓ", listMunicipalities: "નગરપાલિકાઓની યાદી", navServices: "નાગરિક સેવાઓ", navTenders: "ટેન્ડરો", navNotices: "નોટિસ", navRti: "આરટીઆઈ", navContact: "સંપર્ક કરો",
+                tickerBadge: "અપડેટ્સ", tickerContent: "🌾 સબસિડીવાળી સોલર પંપ યોજનાની અરજીઓ મહિનાના અંત સુધી ખુલ્લી છે  •  🏆 નીતિ-દર્પણ એ ડિજિટલ ઈ-ગવર્નન્સ એવોર્ડ 2026 જીત્યો", heroBadge: "✨ સસ્ટેનેબલ અર્બન અને રૂરલ ગવર્નન્સ", heroTitle: "કૃષિને સશક્ત બનાવવી.<br>ગ્રામીણ ભવિષ્યનું નિર્માણ.", heroSub: "નીતિ દર્પણ ટેકનોલોજી અને નાગરિક ભાગીદારી દ્વારા કૃષિ અને ગ્રામીણ વિકાસને વેગ આપે છે.", exploreMap: "વેજિટેશન મેપ જુઓ", citizenServicesBtn: "નાગરિક સેવાઓ",
+                statPopulation: "સેવા આપેલ વસ્તી", statWards: "આવરી લેવાયેલ વોર્ડ", statServices: "ડિજિટલ સેવાઓ", statSatisfaction: "નાગરિક સંતોષ", mapPortalBadge: "✨ સ્માર્ટ મોનિટરિંગ પોર્ટલ", mapPortalTitle: "ઓપન વેજિટેશન<br>મોનિટરિંગ મેપ", mapPortalSub: "AI સેટેલાઇટ ટેલિમેટ્રી સાથે સમગ્ર ગુજરાતમાં રિયલ-ટાઇમ વેજિટેશન ડેટા જુઓ.", openMapBtn: "ઇન્ટરેક્ટિવ મેપ ખોલો",
+                servicesTag: "નાગરિક સેવાઓ", servicesTitle: "આવશ્યક સેવાઓ, સરળ બનાવાઈ", viewAllServices: "તમામ સેવાઓ જુઓ", srvBirth: "જન્મનું પ્રમાણપત્ર", srvDeath: "મૃત્યુનું પ્રમાણપત્ર", srvPropTax: "પ્રોપર્ટી ટેક્સ", srvWater: "પાણીનું બિલ", srvBuilding: "બિલ્ડિંગ પ્લાન", srvTrade: "ટ્રેડ લાયસન્સ", srvGrievance: "ફરિયાદ નિવારણ", srvHealth: "આરોગ્ય સેવાઓ", srvAgri: "કૃષિ સહાય", srvSubsidy: "સબસિડી યોજનાઓ", srvMarket: "માર્કેટ યાર્ડ (APMC)", srvTraining: "તાલીમ અને કાર્યક્રમો", applyOnline: "ઓનલાઇન અરજી કરો", payOnline: "ઓનલાઇન ચૂકવણી કરો", fileComplaint: "ફરિયાદ નોંધાવો", viewDetails: "વિગતો જુઓ", getAdvisory: "સલાહ મેળવો", checkEligibility: "પાત્રતા ચકાસો", findNearest: "નજીકનું શોધો", viewCalendar: "કેલેન્ડર જુઓ",
+                agriBadge: "કૃષિ ઉકેલો", agriTitle: "મજબૂત ગ્રામીણ અર્થતંત્ર માટે નવીન ઉકેલો", agriSub: "સ્માર્ટ ખેતીના સાધનોથી લઈને માર્કેટ લિંકેજ સુધી, અમે ખેડૂતોને સંપૂર્ણ સપોર્ટ આપીએ છીએ.", agriFeat1: "સ્માર્ટ ફાર્મિંગ અને પ્રોસિઝન એગ્રીકલ્ચર", agriFeat2: "કૃષિ-ઉત્પાદન વ્યવસ્થાપન", agriFeat3: "માર્કેટ એક્સેસ અને પ્રાઇસ ડિસ્કવરી", agriFeat4: "ક્ષમતા નિર્માણ અને તાલીમ કાર્યક્રમો", exploreAgriBtn: "કૃષિ ઉકેલો શોધો",
+                trackTitle: "તમારી અરજી અથવા ફરિયાદ ટ્રેક કરો", trackSub: "રિયલ-ટાઇમ પ્રગતિ જોવા માટે તમારો અરજી ID દાખલ કરો.", trackBtn: "સ્થિતિ ટ્રેક કરો", rewardsTag: "પુરસ્કારો અને ભાગીદારી", rewardsTitle: "તમારા કાર્યો, આપણું હરિયાળું ભવિષ્ય", cardGreenRewards: "ગ્રીન રિવોર્ડ્સ", cardGreenRewardsSub: "વૃક્ષારોપણ અને કચરાના વર્ગીકરણ માટે પોઈન્ટ કમાઓ.", btnClaimReward: "રિવોર્ડ દાવો કરો", cardPenalty: "ઉલ્લંઘન પેનલ્ટી", cardPenaltySub: "પર્યાવરણીય ઉલ્લંઘન માટે પેનલ્ટી.", btnViewNotice: "નોટિસ જુઓ", cardEcoScore: "નાગરિક ઇકો સ્કોર", cardEcoScoreSub: "ઇકો સ્કોર = રિવોર્ડ પોઇન્ટ્સ – પેનલ્ટી પોઇન્ટ્સ", btnRedeemBenefits: "લાભ મેળવો", cardWardRanking: "વોર્ડ ગ્રીન રેન્કિંગ", cardWardRankingSub: "તમારો વોર્ડ ટોચના ગ્રીન ઝોનમાં છે.", btnViewRanking: "રેન્કિંગ જુઓ", impactTitle: "નીતિ-દર્પણના અવાજો"
+            }
+        };
+
+        const carouselData = [
+            { url: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", caption: "Smart Farming & Precision Agriculture Moisture Sensors" },
+            { url: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", caption: "AI Drone Crop Spraying & Aerial Land Mapping" },
+            { url: "https://images.unsplash.com/photo-1586771107445-d3ca888129ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", caption: "APMC Market Price Linkage & Cold Chain Logistics" }
+        ];
+        let currentCarouselIndex = 0;
+
+        function moveCarousel(dir) {
+            currentCarouselIndex = (currentCarouselIndex + dir + carouselData.length) % carouselData.length;
+            const imgEl = document.getElementById('carouselImage');
+            const capEl = document.getElementById('carouselCaption');
+            imgEl.style.opacity = 0;
+            setTimeout(() => {
+                imgEl.src = carouselData[currentCarouselIndex].url;
+                capEl.innerText = carouselData[currentCarouselIndex].caption;
+                imgEl.style.opacity = 1;
+            }, 250);
+        }
+
+        setInterval(() => { moveCarousel(1); }, 5000);
+
+        function showModal(contentHtml) {
+            const modal = document.getElementById('apiModal');
+            document.getElementById('modalBody').innerHTML = contentHtml;
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.firstElementChild.classList.remove('scale-95');
+                modal.firstElementChild.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('apiModal');
+            modal.firstElementChild.classList.remove('scale-100');
+            modal.firstElementChild.classList.add('scale-95');
+            modal.classList.add('opacity-0');
+            setTimeout(() => { modal.classList.add('hidden'); }, 300);
+        }
+
+        function scrollToSection(id) {
+            const section = document.getElementById(id);
+            if (section) section.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function openAboutCityModal() {
+            showModal(`
+                <div class="text-left space-y-8 p-2">
+                    <div class="relative rounded-3xl p-6 md:p-8 bg-gradient-to-r from-pink-100 via-blushCardBg to-rose-100 dark:from-pink-950 dark:via-[#200517] dark:to-pink-950 border-2 border-pink-300 dark:border-pink-800 shadow-xl overflow-hidden">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                            <div class="space-y-3 z-10">
+                                <span class="bg-pink-600 text-white font-black text-[10px] uppercase px-3 py-1 rounded-full">Historical Overview</span>
+                                <h3 class="text-3xl font-heading font-black text-pink-950 dark:text-white">Gujarat</h3>
+                                <h4 class="text-sm font-extrabold text-pink-600 dark:text-pink-300">The Land of the Legends</h4>
+                                <p class="text-xs text-rose-950 dark:text-pink-200 leading-relaxed font-semibold">
+                                    Gujarat — The Land of the Legends, stands bordered by Rajasthan in the north-east, Madhya Pradesh in the east, and Maharashtra in the south. The Arabian Sea borders the state both to the west and south-west.<br><br>
+                                    Rock Inscriptions in the Girnar Hills show that the Maurya Emperor Ashoka extended his domain into Gujarat in about 250 BC. With its fall, control of the region came under the Sakas or Scythians.
+                                </p>
+                            </div>
+                            <div class="relative flex flex-col items-center justify-center z-10">
+                                <div class="w-full max-w-xs rounded-2xl overflow-hidden shadow-2xl border-4 border-white dark:border-pink-800 bg-gradient-to-tr from-amber-500 via-rose-500 to-pink-600 p-6 text-white text-center">
+                                    <div class="w-20 h-20 mx-auto rounded-full bg-white/20 border-2 border-white flex items-center justify-center text-4xl mb-3 shadow-inner">
+                                        <i class="fa-solid fa-user-tie"></i>
+                                    </div>
+                                    <h4 class="text-lg font-black tracking-wide">Shri Bhupendra Patel</h4>
+                                    <p class="text-[10px] uppercase font-bold text-amber-100 tracking-wider mt-1">Hon'ble Chief Minister</p>
+                                    <p class="text-[10px] text-pink-100 font-semibold mt-0.5">Government of Gujarat</p>
+                                </div>
+                                <div class="bg-amber-500 text-slate-950 font-black px-6 py-2 rounded-2xl shadow-lg mt-3 text-center border border-amber-300 w-full max-w-xs">
+                                    <div class="text-sm">Shri Bhupendra Patel</div>
+                                    <div class="text-[10px] uppercase font-bold text-slate-800">Hon'ble Chief Minister, Government of Gujarat</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="text-center">
+                            <span class="text-xs uppercase font-black text-pink-600 dark:text-pink-400 bg-pink-100 dark:bg-pink-950 border border-pink-300 dark:border-pink-800 px-3.5 py-1 rounded-full">Economic Vision</span>
+                            <h3 class="text-2xl font-heading font-black text-pink-950 dark:text-white mt-2">— Gujarat: Where Growth Begins —</h3>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="bg-pink-50/90 dark:bg-pink-950 p-4 rounded-2xl border-2 border-pink-300 dark:border-pink-800 shadow-md">
+                                <div class="bg-amber-500 text-slate-950 font-black p-3 rounded-xl flex justify-between items-center mb-3">
+                                    <span class="text-xs uppercase"><i class="fa-solid fa-newspaper mr-1"></i> Latest News</span>
+                                    <a href="https://gujaratindia.gov.in/" target="_blank" class="text-[10px] underline">View all</a>
+                                </div>
+                                <div class="space-y-3 max-h-56 overflow-y-auto pr-1 text-xs">
+                                    <div class="flex gap-2 border-b border-pink-200 pb-2">
+                                        <span class="bg-amber-500 text-slate-950 font-black text-[10px] p-1.5 rounded-lg h-fit text-center min-w-[45px]">29 JUL</span>
+                                        <p class="font-bold text-pink-950 dark:text-pink-100 text-[11px]">CM Shri Bhupendra Patel Participates in Guru Purnima Celebrations at Lusadiya in Aravalli</p>
+                                    </div>
+                                    <div class="flex gap-2 border-b border-pink-200 pb-2">
+                                        <span class="bg-amber-500 text-slate-950 font-black text-[10px] p-1.5 rounded-lg h-fit text-center min-w-[45px]">28 JUL</span>
+                                        <p class="font-bold text-pink-950 dark:text-pink-100 text-[11px]">CM Shri Bhupendra Patel Takes Major Decision to Improve Ease of Doing Business in the State</p>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <span class="bg-amber-500 text-slate-950 font-black text-[10px] p-1.5 rounded-lg h-fit text-center min-w-[45px]">24 JUL</span>
+                                        <p class="font-bold text-pink-950 dark:text-pink-100 text-[11px]">CM Chairs High-Level Review Meeting at State Emergency Operations Centre</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white dark:bg-pink-950/80 p-4 rounded-2xl border-2 border-pink-300 dark:border-pink-800 shadow-md flex flex-col justify-between">
+                                <div class="w-full h-32 rounded-xl bg-gradient-to-r from-pink-600 via-rose-600 to-pink-800 text-white flex flex-col items-center justify-center p-3 text-center mb-3 shadow">
+                                    <i class="fa-solid fa-city text-3xl mb-1 text-pink-200"></i>
+                                    <span class="font-black text-sm">GIFT CITY GUJARAT</span>
+                                    <span class="text-[9px] text-pink-200">International Financial Services Centre</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-black text-amber-600 dark:text-amber-400 text-sm mb-1">GIFT City</h4>
+                                    <p class="text-[11px] text-rose-950 dark:text-pink-200 font-semibold leading-snug">India's only hub with world class infrastructure for offshore and international transactions in banking, insurance and capital markets.</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-white dark:bg-pink-950/80 p-4 rounded-2xl border-2 border-pink-300 dark:border-pink-800 shadow-md flex flex-col justify-between">
+                                <div class="w-full h-32 rounded-xl bg-gradient-to-r from-amber-600 via-rose-600 to-pink-700 text-white flex flex-col items-center justify-center p-3 text-center mb-3 shadow">
+                                    <i class="fa-solid fa-gem text-3xl mb-1 text-amber-200"></i>
+                                    <span class="font-black text-sm">DREAM CITY SURAT</span>
+                                    <span class="text-[9px] text-amber-100">Diamond Research & Mercantile Hub</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-black text-amber-600 dark:text-amber-400 text-sm mb-1">DREAM City</h4>
+                                    <p class="text-[11px] text-rose-950 dark:text-pink-200 font-semibold leading-snug">Diamond Research and Mercantile City being built on 2,000 acres of land in Surat.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `);
+        }
+
+        async function openAccessibilityModal() {
+            showModal('<div class="flex justify-center py-8"><i class="fa-solid fa-circle-notch fa-spin text-pink-600 text-3xl"></i></div>');
+            try {
+                const response = await fetch(`${API_BASE}/accessibility`);
+                const res = await response.json();
+                if (res.success) {
+                    let body = `
+                        <div class="text-left">
+                            <span class="text-xs uppercase font-black text-pink-600 dark:text-pink-400">GIGW & WCAG 2.1 Compliant</span>
+                            <h3 class="text-xl font-bold text-pink-950 dark:text-white my-1">${res.title}</h3>
+                            <p class="text-xs text-rose-900 dark:text-pink-200 mb-3 font-semibold">${res.guidelines}</p>
+                            
+                            <div class="space-y-3 mt-3 max-h-80 overflow-y-auto pr-1">
+                                <div class="bg-pink-50/80 dark:bg-pink-950 p-3.5 rounded-xl border border-pink-200 dark:border-pink-800 text-xs">
+                                    <h4 class="font-extrabold text-pink-700 dark:text-pink-300 mb-2">🔊 Screen Reader Compatibility</h4>
+                                    <div class="space-y-1.5">
+                    `;
+                    res.screenReaderInfo.forEach(s => {
+                        body += `
+                            <div class="flex justify-between items-center border-b border-pink-200/60 dark:border-pink-900 pb-1">
+                                <span class="font-bold text-pink-950 dark:text-white">${s.tool}</span>
+                                <span class="bg-pink-200 dark:bg-pink-900 px-2 py-0.5 rounded text-[10px] font-extrabold text-pink-900 dark:text-pink-100">${s.status}</span>
+                            </div>
+                        `;
+                    });
+                    body += `
+                                    </div>
+                                </div>
+
+                                <div class="bg-pink-50/80 dark:bg-pink-950 p-3.5 rounded-xl border border-pink-200 dark:border-pink-800 text-xs">
+                                    <h4 class="font-extrabold text-pink-700 dark:text-pink-300 mb-2">⌨️ Keyboard Navigation Shortcuts</h4>
+                                    <div class="space-y-1.5">
+                    `;
+                    res.keyboardShortcuts.forEach(k => {
+                        body += `
+                            <div class="flex justify-between items-center border-b border-pink-200/60 dark:border-pink-900 pb-1">
+                                <span class="font-medium text-pink-950 dark:text-white">${k.action}</span>
+                                <kbd class="bg-pink-100 dark:bg-pink-900 px-2 py-0.5 rounded border border-pink-300 dark:border-pink-700 font-mono text-[10px] font-bold text-pink-900 dark:text-pink-100">${k.key}</kbd>
+                            </div>
+                        `;
+                    });
+                    body += `
+                                    </div>
+                                </div>
+                            </div>
+                            <button onclick="closeModal()" class="w-full btn-gradient-pink text-white font-extrabold text-xs py-3 rounded-xl mt-4">Close Accessibility Panel</button>
+                        </div>
+                    `;
+                    showModal(body);
+                }
+            } catch (err) {
+                showModal('<div class="text-center text-rose-500 font-bold py-4">Error loading accessibility settings.</div>');
+            }
+        }
+
+        async function openMunicipalitiesModal() {
+            showModal('<div class="flex justify-center py-8"><i class="fa-solid fa-circle-notch fa-spin text-pink-600 text-3xl"></i></div>');
+            try {
+                const response = await fetch(`${API_BASE}/municipalities`);
+                const res = await response.json();
+                if (res.success) {
+                    const data = res.data;
+                    let body = `
+                        <div class="text-left">
+                            <span class="text-xs uppercase font-black text-pink-600 dark:text-pink-400">Government of Gujarat</span>
+                            <h3 class="text-xl font-bold text-pink-950 dark:text-white my-1">List Of Municipalities</h3>
+                            <p class="text-xs text-rose-900 dark:text-pink-200 mb-3 font-semibold">${res.title}</p>
+                            
+                            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                                <div class="lg:col-span-2 overflow-x-auto max-h-96 overflow-y-auto border border-pink-200 dark:border-pink-800 rounded-xl shadow-inner bg-white/50 dark:bg-pink-950/50">
+                                    <table class="w-full text-left text-xs text-pink-950 dark:text-pink-100">
+                                        <thead class="bg-pink-200/80 dark:bg-pink-900 text-pink-950 dark:text-white sticky top-0 font-extrabold border-b border-pink-300">
+                                            <tr>
+                                                <th class="p-2.5">Sr. No.</th>
+                                                <th class="p-2.5">Zone</th>
+                                                <th class="p-2.5">District</th>
+                                                <th class="p-2.5">Municipality</th>
+                                                <th class="p-2.5">Class</th>
+                                                <th class="p-2.5">Email</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-pink-200 dark:divide-pink-900 font-medium">
+                    `;
+                    
+                    data.list.forEach(m => {
+                        body += `
+                            <tr class="hover:bg-pink-100/50 dark:hover:bg-pink-900/40">
+                                <td class="p-2.5 font-bold">${m.srNo}</td>
+                                <td class="p-2.5">${m.zone}</td>
+                                <td class="p-2.5">${m.district}</td>
+                                <td class="p-2.5 font-bold text-pink-700 dark:text-pink-300">${m.municipality}</td>
+                                <td class="p-2.5 font-bold">${m.class}</td>
+                                <td class="p-2.5 text-blue-600 dark:text-pink-300 underline"><a href="mailto:${m.email}">${m.email}</a></td>
+                            </tr>
+                        `;
+                    });
+
+                    body += `
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <div class="space-y-4 max-h-96 overflow-y-auto pr-1">
+                                    <div class="bg-pink-50/90 dark:bg-pink-950 p-4 rounded-xl border border-pink-300 dark:border-pink-800 shadow-sm text-xs">
+                                        <h4 class="font-extrabold text-pink-950 dark:text-white text-sm border-b border-pink-200 pb-1 mb-2.5 flex justify-between items-center">
+                                            <span>Government Resolutions</span>
+                                            <i class="fa-solid fa-file-contract text-pink-600"></i>
+                                        </h4>
+                                        <ul class="space-y-2 font-bold text-pink-800 dark:text-pink-200">
+                    `;
+
+                    data.resolutions.forEach(r => {
+                        body += `
+                            <li class="flex items-center gap-1.5 hover:text-rose-600 transition">
+                                <span class="text-pink-600 font-extrabold">»</span>
+                                <a href="${r.url}" target="_blank" class="hover:underline">${r.title}</a>
+                            </li>
+                        `;
+                    });
+
+                    body += `
+                                        </ul>
+                                    </div>
+
+                                    <div class="bg-pink-50/90 dark:bg-pink-950 p-4 rounded-xl border border-pink-300 dark:border-pink-800 shadow-sm text-xs">
+                                        <h4 class="font-extrabold text-pink-950 dark:text-white text-sm border-b border-pink-200 pb-1 mb-2.5 flex justify-between items-center">
+                                            <span>Rules & Notifications</span>
+                                            <i class="fa-solid fa-scroll text-pink-600"></i>
+                                        </h4>
+                                        <ul class="space-y-2 font-bold text-pink-800 dark:text-pink-200">
+                    `;
+
+                    data.rulesAndNotifications.forEach(rn => {
+                        body += `
+                            <li class="flex items-center gap-1.5 hover:text-rose-600 transition">
+                                <span class="text-pink-600 font-extrabold">»</span>
+                                <a href="${rn.url}" target="_blank" class="hover:underline">${rn.title}</a>
+                            </li>
+                        `;
+                    });
+
+                    body += `
+                                        </ul>
+                                    </div>
+
+                                    <div class="bg-pink-50/90 dark:bg-pink-950 p-4 rounded-xl border border-pink-300 dark:border-pink-800 shadow-sm text-xs">
+                                        <h4 class="font-extrabold text-pink-950 dark:text-white text-sm border-b border-pink-200 pb-1 mb-2.5 flex justify-between items-center">
+                                            <span>Useful Links</span>
+                                            <i class="fa-solid fa-link text-pink-600"></i>
+                                        </h4>
+                                        <ul class="space-y-2 font-bold text-pink-800 dark:text-pink-200">
+                    `;
+
+                    data.usefulLinks.forEach(ul => {
+                        body += `
+                            <li class="flex items-center gap-1.5 hover:text-rose-600 transition">
+                                <span class="text-pink-600 font-extrabold">»</span>
+                                <a href="${ul.url}" target="_blank" class="hover:underline">${ul.title}</a>
+                            </li>
+                        `;
+                    });
+
+                    body += `
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <a href="https://enagar.gujarat.gov.in/" target="_blank" class="w-full btn-gradient-pink text-white font-extrabold text-xs py-3 rounded-xl mt-5 flex items-center justify-center gap-2"><i class="fa-solid fa-external-link"></i> Access Municipality Services on eNagar</a>
+                        </div>
+                    `;
+                    showModal(body);
+                }
+            } catch (err) {
+                showModal('<div class="text-center text-rose-500 font-bold py-4">Error loading municipalities dataset.</div>');
+            }
+        }
+
+        function toggleAiChat() {
+            const win = document.getElementById('aiChatWindow');
+            if (win.classList.contains('hidden')) {
+                win.classList.remove('hidden');
+                setTimeout(() => {
+                    win.classList.remove('opacity-0', 'scale-95');
+                    win.classList.add('opacity-100', 'scale-100');
+                }, 10);
+            } else {
+                win.classList.remove('opacity-100', 'scale-100');
+                win.classList.add('opacity-0', 'scale-95');
+                setTimeout(() => { win.classList.add('hidden'); }, 300);
+            }
+        }
+
+        function sendQuickAiQuery(q) {
+            document.getElementById('aiInput').value = q;
+            handleAiMessageSubmit(new Event('submit'));
+        }
+
+        function handleAiMessageSubmit(e) {
+            if (e) e.preventDefault();
+            const input = document.getElementById('aiInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const msgContainer = document.getElementById('aiMessages');
+            
+            msgContainer.innerHTML += `
+                <div class="bg-pink-600 text-white p-3 rounded-2xl rounded-tr-none text-right font-bold ml-6 shadow-sm">
+                    ${text}
+                </div>
+            `;
+            input.value = '';
+            msgContainer.scrollTop = msgContainer.scrollHeight;
+
+            setTimeout(() => {
+                let aiReply = "";
+                const q = text.toLowerCase();
+
+                if (q.includes('skip') || q.includes('accessibility') || q.includes('screen reader')) {
+                    aiReply = "♿ **Accessibility Options**: Click 'Skip to Content' at the top to jump directly to main services, or click 'Screen Reader Access' to view keyboard shortcuts (Alt+S, Alt+A, Alt+D) and screen reader software compatibility!";
+                } else if (q.includes('municipality') || q.includes('municipalities') || q.includes('list of municipalities')) {
+                    aiReply = "🏛️ **Municipalities**: You can view the full **List of Municipalities** across Gujarat by hovering over the 'Municipalities' dropdown in our top navigation bar and clicking 'List Of Municipalities'!";
+                } else if (q.includes('health')) {
+                    aiReply = "🩺 **Health Services**: Niti-Darpana operates 8 municipal hospitals and 14 free vaccination centers across Gujarat. Click the **Health Services** icon in the Citizen Services grid to check doctor availability or book OPD tokens!";
+                } else if (q.includes('agri') || q.includes('farming') || q.includes('crop') || q.includes('soil')) {
+                    aiReply = "🌾 **Agriculture Support**: Access soil health advisories, AI drone pesticide spraying, and monsoon sowing guides. Scroll down to the **Agri Solutions** section or click the 'Agriculture Support' icon for advisories!";
+                } else if (q.includes('citizen service') || q.includes('essential service') || q.includes('where can i get') || q.includes('services')) {
+                    aiReply = "📍 **Citizen Services**: All essential municipal services (Birth/Death Certificates, Property Tax, Water Bills, Building Plans, Trade Licenses, Health, Agri, Subsidies, Market Yards, Training) are located under the **'Essential Services, Simplified'** grid on the homepage!";
+                } else if (q.includes('birth') || q.includes('death') || q.includes('certificate')) {
+                    aiReply = "📜 **Birth & Death Certificates**: Processed digitally via the eNagar Gujarat portal. Applications submitted within 21 days of birth or death are completely free of charge.";
+                } else if (q.includes('tax') || q.includes('property')) {
+                    aiReply = "🏠 **Property Tax**: Pay property taxes online through Gujarat Cyber Treasury. Payments made before August 31 qualify for an instant **10% Early Bird Rebate** under Section 44-A.";
+                } else if (q.includes('water') || q.includes('bill')) {
+                    aiReply = "🚰 **Water Bill Payment**: Check meter readings and pay water bills online using your connection ID on eNagar. Emergency Water Helpline: **1916**.";
+                } else if (q.includes('solar') || q.includes('subsidy') || q.includes('pump')) {
+                    aiReply = "☀️ **Solar Pump Subsidy**: An **80% state subsidy** is active for farmers installing solar irrigation pumps. Register your Krishi Aadhaar on eNagar Gujarat to apply!";
+                } else if (q.includes('trade') || q.includes('license') || q.includes('business')) {
+                    aiReply = "📜 **Trade Licenses**: Apply or renew municipal commercial shop permits online with GST registration and fire safety clearance.";
+                } else if (q.includes('building') || q.includes('plan')) {
+                    aiReply = "🏗️ **Building Plan Approval**: Submit CAD structural plans for fast-track municipal clearance via BPAS within 15 working days.";
+                } else if (q.includes('market') || q.includes('apmc') || q.includes('price')) {
+                    aiReply = "🛒 **Market Yards (APMC)**: View live crop price indices for Wheat, Soybean, and Cotton across Gandhinagar, Rajkot, and Surat APMC yards.";
+                } else if (q.includes('reward') || q.includes('eco') || q.includes('point') || q.includes('score')) {
+                    aiReply = "🏆 **Green Rewards & Eco Score**: Earn points (+120) for green actions like tree planting and waste segregation! High Eco Scores (80+) unlock a **15% property tax discount**.";
+                } else if (q.includes('penalty') || q.includes('violation')) {
+                    aiReply = "⚠️ **Violation Penalty**: Fines up to ₹10,000 apply for illegal tree cutting, littering, or unsegregated waste under Gujarat Environmental Rules 2026.";
+                } else if (q.includes('tender') || q.includes('bid') || q.includes('procurement')) {
+                    aiReply = "📑 **Tenders**: Click **'Tenders'** in the top navigation menu to view active municipal e-procurement contracts and bidding documents.";
+                } else if (q.includes('notice') || q.includes('circular')) {
+                    aiReply = "📢 **Notices**: Click **'Notices'** in the top menu to view public orders, waste segregation mandates, and tax rebate extension announcements.";
+                } else if (q.includes('map') || q.includes('gis') || q.includes('satellite') || q.includes('forest')) {
+                    aiReply = "🛰️ **GIS Satellite Map**: Click **'Explore Vegetation Map'** or **'Open Interactive Map'** to launch a full-screen satellite view of Gujarat with 342 IoT telemetry sensors and a 360° compass!";
+                } else if (q.includes('rti')) {
+                    aiReply = "⚖️ **RTI**: Click **'RTI'** in the navigation bar to directly open the official Gujarat State Right to Information Online Portal (*rtionline.gujarat.gov.in*).";
+                } else if (q.includes('contact') || q.includes('phone') || q.includes('email') || q.includes('helpline')) {
+                    aiReply = "📞 **Contact Us**: Phone: **+91 8208010392** | Email: **Nitidarpana2026@gmail.com** | Civic Center: Sector 10/A, Gandhinagar, Gujarat. Disaster Line: **1800-425-0011**.";
+                } else if (q.includes('about') || q.includes('gandhinagar') || q.includes('gujarat')) {
+                    aiReply = "🏙️ **About City**: Click **'About City'** in the top menu to view Gujarat's urban profile, featuring 15,016 Sq. Km. forest cover, GIFT City, DREAM City, and Chief Minister Shri Bhupendra Patel's profile!";
+                } else if (q.includes('how are you') || q.includes('how r u') || q.includes('how do you do')) {
+                    aiReply = "I'm doing fantastic! 😊 Ready to help you with municipal services, agri support, or answering questions about Niti-Darpana. How are you today?";
+                } else if (q.includes('wyd') || q.includes('what are you doing') || q.includes('what u doing')) {
+                    aiReply = "I'm right here assisting citizens, answering questions about Gujarat civic portals, checking market rates, and guiding visitors! What can I help you with today?";
+                } else if (q.includes('hello') || q.includes('hi') || q.includes('hey') || q.includes('sup') || q.includes('namaste')) {
+                    aiReply = "Hello there! 👋 Welcome to Niti-Darpana. How can I assist you today? You can ask me about health services, agriculture support, property tax, birth certificates, or solar subsidies!";
+                } else if (q.includes('who are you') || q.includes('your name') || q.includes('what is this')) {
+                    aiReply = "I am Niti AI Help Guide 🤖, your smart assistant for Niti-Darpana Municipal Corporation. Ask me anything about our website, services, or procedures!";
+                } else {
+                    aiReply = `I am Niti AI Help Guide! I can guide you on "${text}". Use our search bar at the top or click on any Citizen Service icon on the home page. For direct aid, call **+91 8208010392**.`;
+                }
+
+                msgContainer.innerHTML += `
+                    <div class="bg-pink-100 dark:bg-pink-900/80 text-pink-950 dark:text-pink-100 p-3 rounded-2xl rounded-tl-none border border-pink-200 dark:border-pink-800 font-bold shadow-sm">
+                        🤖 ${aiReply}
+                    </div>
+                `;
+                msgContainer.scrollTop = msgContainer.scrollHeight;
+            }, 500);
+        }
+
+        function openAgriExplorationModal() {
+            showModal(`
+                <div class="text-left">
+                    <span class="text-xs uppercase font-black text-pink-600 dark:text-pink-400">Rural Economy Portal</span>
+                    <h3 class="text-xl font-bold text-pink-950 dark:text-white my-1">Agri Solutions & Tech Ecosystem</h3>
+                    <p class="text-xs text-rose-900 dark:text-pink-200 mb-4 font-semibold">Explore high-tech agricultural tools integrated with Gujarat APMC yards and Krishi Aadhaar databases.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="bg-pink-100/60 dark:bg-pink-950/80 p-3.5 rounded-xl border border-pink-300 dark:border-pink-800">
+                            <h4 class="font-bold text-pink-700 dark:text-pink-300 mb-1">gb Drone Spraying Booking</h4>
+                            <p class="text-pink-950 dark:text-pink-100 font-semibold">Schedule precision pesticide and nutrient spraying drones for your crop land.</p>
+                        </div>
+                        <div class="bg-rose-100/60 dark:bg-pink-950/80 p-3.5 rounded-xl border border-pink-300 dark:border-pink-800">
+                            <h4 class="font-bold text-rose-700 dark:text-rose-300 mb-1">📊 APMC Price Index</h4>
+                            <p class="text-pink-950 dark:text-pink-100 font-semibold">Live crop pricing from Gandhinagar, Rajkot, and Surat market yards.</p>
+                        </div>
+                    </div>
+                    <a href="https://enagar.gujarat.gov.in/" target="_blank" class="w-full btn-gradient-pink text-white font-extrabold text-xs py-3 rounded-xl mt-5 flex items-center justify-center gap-2"><i class="fa-solid fa-external-link text-xs"></i> Access Farmer Dashboard on eNagar</a>
+                </div>
+            `);
+        }
+
+        async function openTendersModal() {
+            showModal('<div class="flex justify-center py-8"><i class="fa-solid fa-circle-notch fa-spin text-pink-600 text-3xl"></i></div>');
+            try {
+                const response = await fetch(`${API_BASE}/tenders`);
+                const res = await response.json();
+                if (res.success) {
+                    let body = `
+                        <div class="text-left">
+                            <span class="text-xs uppercase font-black text-pink-600 dark:text-pink-400">e-Procurement Portal</span>
+                            <h3 class="text-xl font-bold text-pink-950 dark:text-white my-1">Active Municipal Tenders</h3>
+                            <div class="space-y-3 mt-3 max-h-80 overflow-y-auto pr-1">
+                    `;
+                    res.tenders.forEach(t => {
+                        body += `
+                            <div class="bg-pink-50/80 dark:bg-pink-950 p-3.5 rounded-xl border border-pink-200 dark:border-pink-800 text-xs">
+                                <div class="flex justify-between font-bold text-pink-600 dark:text-pink-300"><span>${t.id}</span><span>Est: ${t.estValue}</span></div>
+                                <h4 class="font-bold text-pink-950 dark:text-white my-1">${t.title}</h4>
+                                <div class="text-rose-900 dark:text-pink-200">Dept: ${t.dept} | Due: <strong>${t.dueDate}</strong></div>
+                                <a href="https://enagar.gujarat.gov.in/" target="_blank" class="inline-block mt-2 text-pink-600 dark:text-pink-400 font-extrabold hover:underline">Download Bidding Documents →</a>
+                            </div>
+                        `;
+                    });
+                    body += `</div><button onclick="closeModal()" class="w-full btn-gradient-pink text-white font-extrabold text-xs py-2.5 rounded-xl mt-4">Close Tenders</button></div>`;
+                    showModal(body);
+                }
+            } catch (err) {
+                showModal('<div class="text-center text-rose-500 font-bold py-4">Error loading tenders.</div>');
+            }
+        }
+
+        async function openNoticesModal() {
+            showModal('<div class="flex justify-center py-8"><i class="fa-solid fa-circle-notch fa-spin text-pink-600 text-3xl"></i></div>');
+            try {
+                const response = await fetch(`${API_BASE}/notices`);
+                const res = await response.json();
+                if (res.success) {
+                    let body = `
+                        <div class="text-left">
+                            <span class="text-xs uppercase font-black text-pink-600 dark:text-pink-400">Official Circular Board</span>
+                            <h3 class="text-xl font-bold text-pink-950 dark:text-white my-1">Public Notices & Circulars</h3>
+                            <div class="space-y-3 mt-3 max-h-80 overflow-y-auto pr-1">
+                    `;
+                    res.notices.forEach(n => {
+                        body += `
+                            <div class="bg-pink-50/80 dark:bg-pink-950 p-3.5 rounded-xl border border-pink-200 dark:border-pink-800 text-xs">
+                                <div class="flex justify-between"><span class="bg-pink-600 text-white font-black text-[10px] px-2 py-0.5 rounded">${n.tag}</span><span class="text-pink-900 dark:text-pink-300 font-bold">${n.date}</span></div>
+                                <h4 class="font-bold text-pink-950 dark:text-white my-1.5">${n.title}</h4>
+                                <p class="text-rose-900 dark:text-pink-200 font-medium">${n.body}</p>
+                            </div>
+                        `;
+                    });
+                    body += `</div><button onclick="closeModal()" class="w-full btn-gradient-pink text-white font-extrabold text-xs py-2.5 rounded-xl mt-4">Close Board</button></div>`;
+                    showModal(body);
+                }
+            } catch (err) {
+                showModal('<div class="text-center text-rose-500 font-bold py-4">Error loading notices.</div>');
+            }
+        }
+
+        async function handleSearchSubmit(event) {
+            event.preventDefault();
+            const query = document.getElementById('globalSearchInput').value;
+            if (!query.trim()) return;
+
+            showModal('<div class="flex justify-center py-8"><i class="fa-solid fa-circle-notch fa-spin text-pink-600 text-3xl"></i></div>');
+            try {
+                const response = await fetch(`${API_BASE}/search?q=${encodeURIComponent(query)}`);
+                const res = await response.json();
+                if (res.success) {
+                    let body = `
+                        <div class="text-left">
+                            <span class="text-xs uppercase font-black text-pink-600 dark:text-pink-400">Search Results</span>
+                            <h3 class="text-lg font-bold text-pink-950 dark:text-white my-1">Query: "${query}"</h3>
+                            <div class="space-y-2 mt-3 max-h-72 overflow-y-auto">
+                    `;
+                    res.results.forEach(r => {
+                        body += `
+                            <div class="bg-pink-50/80 dark:bg-pink-950 p-3 rounded-xl border border-pink-200 dark:border-pink-800 text-xs flex justify-between items-center">
+                                <div><h4 class="font-bold text-pink-950 dark:text-white">${r.title}</h4><span class="text-pink-600 dark:text-pink-400 font-semibold">${r.category}</span></div>
+                                <a href="${r.link}" target="_blank" class="btn-gradient-pink text-white font-bold px-3 py-1.5 rounded-lg">Access →</a>
+                            </div>
+                        `;
+                    });
+                    body += `</div><button onclick="closeModal()" class="w-full btn-gradient-pink text-white font-extrabold text-xs py-2.5 rounded-xl mt-4">Close Search</button></div>`;
+                    showModal(body);
+                }
+            } catch (err) {
+                showModal('<div class="text-center text-rose-500 font-bold py-4">Search failed.</div>');
+            }
+        }
+
+        async function fetchServiceData(serviceId) {
+            showModal('<div class="flex justify-center py-8"><i class="fa-solid fa-circle-notch fa-spin text-pink-600 text-3xl"></i></div>');
+            try {
+                const response = await fetch(`${API_BASE}/services/${serviceId}`);
+                const res = await response.json();
+                if (res.success) {
+                    const data = res.data;
+                    let body = `
+                        <div class="text-left">
+                            <span class="text-xs uppercase font-black text-pink-600 dark:text-pink-400">Official Municipal Service</span>
+                            <h3 class="text-xl font-bold text-pink-950 dark:text-white mt-1 mb-2">${data.title}</h3>
+                            <p class="text-xs text-rose-900 dark:text-pink-200 mb-4 font-medium">${data.description}</p>
+                            <div class="bg-pink-50/80 dark:bg-pink-950 p-4 rounded-xl border border-pink-200 dark:border-pink-800 text-xs space-y-2 font-medium text-pink-950 dark:text-pink-100">
+                    `;
+                    if (data.requirements) body += `<div><strong>Requirements:</strong> <ul class="list-disc ml-4 mt-1">${data.requirements.map(r => `<li>${r}</li>`).join('')}</ul></div>`;
+                    if (data.processingTime) body += `<div><strong>Processing Time:</strong> ${data.processingTime}</div>`;
+                    if (data.fee) body += `<div><strong>Fee:</strong> ${data.fee}</div>`;
+                    if (data.dues) body += `<div><strong>Dues:</strong> ${data.dues}</div>`;
+                    if (data.recentBill) body += `<div><strong>Recent Bill:</strong> ${data.recentBill}</div>`;
+                    body += `</div><a href="${data.redirectUrl}" target="_blank" class="w-full btn-gradient-pink text-white font-extrabold text-xs py-3 rounded-xl mt-5 flex items-center justify-center gap-2"><i class="fa-solid fa-external-link text-xs"></i> Proceed to eNagar Gujarat Portal</a></div>`;
+                    showModal(body);
+                }
+            } catch (err) {
+                showModal('<div class="text-center text-rose-500 font-bold py-4">Error connecting to server.</div>');
+            }
+        }
+
+        async function handleTracking() {
+            const input = document.getElementById('trackingInput');
+            const id = input ? input.value : '';
+            if (!id.trim()) { alert("Please enter an Application ID."); return; }
+
+            showModal('<div class="flex justify-center py-8"><i class="fa-solid fa-circle-notch fa-spin text-pink-600 text-3xl"></i></div>');
+            try {
+                const response = await fetch(`${API_BASE}/track`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ trackingId: id })
+                });
+                const res = await response.json();
+                if (res.success) {
+                    showModal(`
+                        <div class="text-left">
+                            <span class="text-xs uppercase font-black text-emerald-600">Live Tracker</span>
+                            <h3 class="text-xl font-bold text-pink-950 dark:text-white mt-1">ID: ${res.trackingId}</h3>
+                            <div class="mt-4 bg-pink-50/80 dark:bg-pink-950 p-4 rounded-xl border border-pink-200 dark:border-pink-800 text-xs space-y-2 font-medium text-pink-950 dark:text-pink-100">
+                                <div><strong>Status:</strong> <span class="text-emerald-600 font-bold">${res.status}</span></div>
+                                <div><strong>Stage:</strong> ${res.stage}</div>
+                                <div><strong>Assigned Officer:</strong> ${res.assignedOfficer}</div>
+                                <div><strong>Estimated Completion:</strong> ${res.estimatedCompletion}</div>
+                            </div>
+                            <button onclick="closeModal()" class="w-full btn-gradient-pink text-white font-extrabold text-xs py-3 rounded-xl mt-5">Close</button>
+                        </div>
+                    `);
+                }
+            } catch (err) {
+                showModal('<div class="text-center text-rose-500 font-bold py-4">Error tracking application.</div>');
+            }
+        }
+
+        async function handleRewardAction(actionType) {
+            showModal('<div class="flex justify-center py-8"><i class="fa-solid fa-circle-notch fa-spin text-pink-600 text-3xl"></i></div>');
+            try {
+                const response = await fetch(`${API_BASE}/rewards/action`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ actionType })
+                });
+                const res = await response.json();
+                if (res.success) {
+                    const data = res.data;
+                    let body = `
+                        <div class="text-left">
+                            <span class="text-xs uppercase font-black text-pink-600 dark:text-pink-400">${data.policy}</span>
+                            <h3 class="text-xl font-bold text-pink-950 dark:text-white mt-1 mb-2">${data.title}</h3>
+                            <p class="text-xs text-rose-900 dark:text-pink-200 mb-3 font-medium">${data.message}</p>
+                            <div class="bg-pink-50/80 dark:bg-pink-950 p-4 rounded-xl border border-pink-200 dark:border-pink-800 text-xs space-y-2 font-medium text-pink-950 dark:text-pink-100">
+                                <strong>Government Regulations & Guidelines:</strong>
+                                <ul class="list-disc ml-4 space-y-1">
+                                    ${data.rules.map(r => `<li>${r}</li>`).join('')}
+                                </ul>
+                            </div>
+                            <button onclick="closeModal()" class="w-full btn-gradient-pink text-white font-extrabold text-xs py-3 rounded-xl mt-4">Acknowledge & Close</button>
+                        </div>
+                    `;
+                    showModal(body);
+                }
+            } catch (err) {
+                showModal('<div class="text-center text-rose-500 font-bold py-4">Error loading rules.</div>');
+            }
+        }
+
+        let satelliteMapInstance = null;
+        let isSatelliteView = true;
+        let currentHeading = 0;
+
+        function rotateCompass(deg) {
+            currentHeading = (currentHeading + deg) % 360;
+            if (currentHeading < 0) currentHeading += 360;
+            
+            const ring = document.getElementById('compassRing');
+            const pointer = document.getElementById('compassPointer');
+            if (ring) ring.style.transform = `rotate(${currentHeading}deg)`;
+            if (pointer) pointer.style.transform = `rotate(${currentHeading}deg)`;
+            
+            const directions = ['NORTH', 'NE', 'EAST', 'SE', 'SOUTH', 'SW', 'WEST', 'NW'];
+            const index = Math.round(currentHeading / 45) % 8;
+            document.getElementById('compassHeading').innerText = `${currentHeading}° ${directions[index]}`;
+        }
+
+        async function handleMapClick() {
+            const modal = document.getElementById('fullScreenMapModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            try {
+                const response = await fetch(`${API_BASE}/map-data`);
+                const res = await response.json();
+
+                if (res.success) {
+                    document.getElementById('mapTelemetryBar').innerHTML = `
+                        <div>Total Land Area: <strong class="text-emerald-400">1,96,244 Sq. Km.</strong></div>
+                        <div>Gujarat Green Area: <strong class="text-emerald-300">${res.gujaratForestPercentage}</strong></div>
+                        <div>Forest Cover: <strong class="text-amber-300">${res.forestCover}</strong></div>
+                        <div>Tree Outside Forest: <strong class="text-pink-300">${res.treeCover}</strong></div>
+                        <div>Active Telemetry Stations: <strong class="text-pink-400">${res.activeSensors} Stations</strong></div>
+                    `;
+
+                    if (!satelliteMapInstance) {
+                        satelliteMapInstance = L.map('satelliteMap').setView(res.center, res.zoom);
+                        L.tileLayer(res.satelliteTileUrl, { attribution: res.attribution }).addTo(satelliteMapInstance);
+
+                        res.markers.forEach(m => {
+                            L.marker([m.lat, m.lng]).addTo(satelliteMapInstance)
+                                .bindPopup(`<div style="color:#000; font-size:12px;"><b>${m.name}</b><br>${m.status}</div>`);
+                        });
+                    }
+
+                    setTimeout(() => { satelliteMapInstance.invalidateSize(); }, 300);
+                }
+            } catch (err) {
+                alert("Failed to load Gujarat satellite telemetry map.");
+            }
+        }
+
+        function toggleMapType() {
+            if (!satelliteMapInstance) return;
+            satelliteMapInstance.eachLayer(layer => { satelliteMapInstance.removeLayer(layer); });
+
+            if (isSatelliteView) {
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(satelliteMapInstance);
+            } else {
+                L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { attribution: 'Esri World Imagery' }).addTo(satelliteMapInstance);
+            }
+            isSatelliteView = !isSatelliteView;
+        }
+
+        function closeMapModal() {
+            const modal = document.getElementById('fullScreenMapModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openLoginModal() {
+            showModal(`
+                <div class="text-left">
+                    <span class="text-xs uppercase font-black text-pink-600 dark:text-pink-400">Citizen & Admin Gateway</span>
+                    <h3 class="text-xl font-bold text-pink-950 dark:text-white my-1">Portal Authentication</h3>
+                    <p class="text-xs text-rose-900 dark:text-pink-200 mb-4 font-semibold">Use credentials <strong>Nitidarpana2026@gmail.com</strong> / <strong>Nitidarpana@20267</strong>.</p>
+                    <form onsubmit="handleLoginSubmit(event)" class="space-y-3">
+                        <div>
+                            <label class="text-xs font-bold text-pink-950 dark:text-pink-200">Username</label>
+                            <input id="loginUsername" type="text" placeholder="e.g. citizen" value="Nitidarpana2026@gmail.com" required class="w-full bg-pink-50/80 dark:bg-pink-950 border border-pink-300 dark:border-pink-800 text-sm py-2 px-3 rounded-xl mt-1 focus:outline-none text-pink-950 dark:text-white font-semibold">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-pink-950 dark:text-pink-200">Password</label>
+                            <input id="loginPassword" type="password" placeholder="••••••••" value="Nitidarpana@20267" required class="w-full bg-pink-50/80 dark:bg-pink-950 border border-pink-300 dark:border-pink-800 text-sm py-2 px-3 rounded-xl mt-1 focus:outline-none text-pink-950 dark:text-white font-semibold">
+                        </div>
+                        <button type="submit" class="w-full btn-gradient-pink text-white font-extrabold text-xs py-3 rounded-xl mt-2">Login to Account</button>
+                    </form>
+                </div>
+            `);
+        }
+
+        async function handleLoginSubmit(event) {
+            event.preventDefault();
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+
+            try {
+                const response = await fetch(`${API_BASE}/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                const res = await response.json();
+                if (res.success) {
+                    currentUser = res.user;
+                    document.getElementById('authBtnLabel').innerText = `Admin Panel (${res.user.name.split(' ')[0]})`;
+                    document.getElementById('userAuthBtn').setAttribute('onclick', 'openAdminControlPanel()');
+                    
+                    showModal(`
+                        <div class="text-center py-6 space-y-3">
+                            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto shadow-inner">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <h3 class="text-2xl font-heading font-black text-pink-950 dark:text-white">Welcome, ${res.user.name}!</h3>
+                            <p class="text-xs text-rose-900 dark:text-pink-200 font-bold">Role: <strong class="text-pink-600">${res.user.role}</strong> | ${res.user.ward}</p>
+                            <button onclick="openAdminControlPanel()" class="w-full btn-gradient-pink text-white font-black text-xs py-3.5 rounded-xl shadow-lg transition mt-2">
+                                Continue to Dashboard →
+                            </button>
+                        </div>
+                    `);
+                } else {
+                    alert(res.message);
+                }
+            } catch (err) {
+                alert("Login request failed. Server offline.");
+            }
+        }
+
+        function openAdminControlPanel() {
+            showModal(`
+                <div class="text-left space-y-6">
+                    <div class="flex justify-between items-start border-b border-pink-200 dark:border-pink-800 pb-3">
+                        <div>
+                            <span class="bg-pink-600 text-white font-black text-[10px] uppercase px-3 py-1 rounded-full">Official Command Center</span>
+                            <h3 class="text-2xl font-heading font-black text-pink-950 dark:text-white mt-2">Niti-Darpana Super Admin Panel</h3>
+                            <p class="text-xs text-rose-900 dark:text-pink-200 font-bold">Logged in as: <strong class="text-pink-600 dark:text-pink-300">${currentUser ? currentUser.username : 'Nitidarpana2026@gmail.com'}</strong> (${currentUser ? currentUser.role : 'Super Admin HQ'})</p>
+                        </div>
+                        <button onclick="handleLogout()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold px-4 py-2 rounded-xl transition shadow"><i class="fa-solid fa-right-from-bracket mr-1"></i> Logout</button>
+                    </div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+                        <div class="bg-pink-100 dark:bg-pink-900/80 p-3.5 rounded-2xl border border-pink-300 text-center">
+                            <div class="text-pink-600 dark:text-pink-300 text-xl font-black mb-1"><i class="fa-solid fa-server"></i></div>
+                            <div class="text-lg font-black text-pink-950 dark:text-white">100%</div>
+                            <div class="text-[10px] text-pink-700 dark:text-pink-300 font-extrabold uppercase">API Health</div>
+                        </div>
+                        <div class="bg-rose-100 dark:bg-pink-900/80 p-3.5 rounded-2xl border border-pink-300 text-center">
+                            <div class="text-rose-600 dark:text-rose-300 text-xl font-black mb-1"><i class="fa-solid fa-file-invoice"></i></div>
+                            <div class="text-lg font-black text-pink-950 dark:text-white">14,280</div>
+                            <div class="text-[10px] text-rose-700 dark:text-rose-300 font-extrabold uppercase">Apps Processed</div>
+                        </div>
+                        <div class="bg-emerald-100 dark:bg-pink-900/80 p-3.5 rounded-2xl border border-pink-300 text-center">
+                            <div class="text-emerald-600 dark:text-emerald-300 text-xl font-black mb-1"><i class="fa-solid fa-satellite-dish"></i></div>
+                            <div class="text-lg font-black text-pink-950 dark:text-white">840</div>
+                            <div class="text-[10px] text-emerald-700 dark:text-emerald-300 font-extrabold uppercase">Active IoT Sensors</div>
+                        </div>
+                        <div class="bg-amber-100 dark:bg-pink-900/80 p-3.5 rounded-2xl border border-pink-300 text-center">
+                            <div class="text-amber-600 dark:text-amber-300 text-xl font-black mb-1"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div class="text-lg font-black text-pink-950 dark:text-white">Active</div>
+                            <div class="text-[10px] text-amber-700 dark:text-amber-300 font-extrabold uppercase">GIGW Security</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-pink-950 via-rose-950 to-pink-950 text-white p-5 rounded-2xl border border-pink-500/40 shadow-xl space-y-3">
+                        <div class="flex justify-between items-center border-b border-pink-800/80 pb-2">
+                            <h4 class="font-heading font-black text-sm text-pink-200 flex items-center gap-2">
+                                <i class="fa-solid fa-code-merge text-pink-400"></i> Development & Innovation Team
+                            </h4>
+                            <span class="text-[10px] bg-pink-600 text-white font-extrabold px-2.5 py-0.5 rounded-full uppercase">Official Contributors</span>
+                        </div>
+                        <p class="text-[11px] text-pink-200 font-medium leading-relaxed">
+                            The architecture, design, AI engine integration, and GIS telemetry of <strong>Niti-Darpana Portal</strong> stands proudly contributed by:
+                        </p>
+                        
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+                            <div class="bg-black/40 backdrop-blur p-3 rounded-xl border border-pink-500/30 text-center group hover:border-pink-400 transition">
+                                <div class="w-9 h-9 mx-auto rounded-full bg-pink-600 text-white flex items-center justify-center font-black text-xs mb-1 group-hover:scale-110 transition">D</div>
+                                <div class="font-extrabold text-xs text-white">Dhruv</div>
+                                <div class="text-[9px] text-pink-300">Lead System Architect</div>
+                            </div>
+                            <div class="bg-black/40 backdrop-blur p-3 rounded-xl border border-pink-500/30 text-center group hover:border-pink-400 transition">
+                                <div class="w-9 h-9 mx-auto rounded-full bg-rose-600 text-white flex items-center justify-center font-black text-xs mb-1 group-hover:scale-110 transition">V</div>
+                                <div class="font-extrabold text-xs text-white">Vishal</div>
+                                <div class="text-[9px] text-pink-300">Full-Stack Engineer</div>
+                            </div>
+                            <div class="bg-black/40 backdrop-blur p-3 rounded-xl border border-pink-500/30 text-center group hover:border-pink-400 transition">
+                                <div class="w-9 h-9 mx-auto rounded-full bg-amber-500 text-slate-950 flex items-center justify-center font-black text-xs mb-1 group-hover:scale-110 transition">A</div>
+                                <div class="font-extrabold text-xs text-white">Atharva</div>
+                                <div class="text-[9px] text-pink-300">GIS Telemetry Lead</div>
+                            </div>
+                            <div class="bg-black/40 backdrop-blur p-3 rounded-xl border border-pink-500/30 text-center group hover:border-pink-400 transition">
+                                <div class="w-9 h-9 mx-auto rounded-full bg-emerald-600 text-white flex items-center justify-center font-black text-xs mb-1 group-hover:scale-110 transition">V</div>
+                                <div class="font-extrabold text-xs text-white">Vedant</div>
+                                <div class="text-[9px] text-pink-300">UI/UX & AI Engine</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="closeModal()" class="w-full btn-gradient-pink text-white font-extrabold text-xs py-3 rounded-xl">Return to Portal</button>
+                </div>
+            `);
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            document.getElementById('authBtnLabel').innerText = "Login";
+            document.getElementById('userAuthBtn').setAttribute('onclick', 'openLoginModal()');
+            closeModal();
+            alert("Logged out successfully.");
+        }
+
+        function toggleDarkMode() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            updateThemeUI(isDark);
+        }
+
+        function updateThemeUI(isDark) {
+            const icon = document.getElementById('themeIcon');
+            const textSpan = document.getElementById('themeText');
+            const lang = localStorage.getItem('selectedLang') || 'en';
+            if (isDark) {
+                icon.className = "fa-solid fa-sun text-amber-300 text-sm";
+                textSpan.innerText = translations[lang]['light'] || 'Light';
+            } else {
+                icon.className = "fa-solid fa-moon text-pink-600 text-sm";
+                textSpan.innerText = translations[lang]['dark'] || 'Dark';
+            }
+        }
+
+        function changeLanguage(lang) {
+            if (!translations[lang]) return;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) el.innerHTML = translations[lang][key];
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (translations[lang][key]) el.placeholder = translations[lang][key];
+            });
+            localStorage.setItem('selectedLang', lang);
+            updateThemeUI(document.documentElement.classList.contains('dark'));
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            }
+            const savedLang = localStorage.getItem('selectedLang') || 'en';
+            const selectEl = document.getElementById('languageSelect');
+            if (selectEl) selectEl.value = savedLang;
+            changeLanguage(savedLang);
+        });
+    </script>
+</body>
+</html>
